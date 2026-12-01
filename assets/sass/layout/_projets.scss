@@ -122,15 +122,50 @@ nav button.on::before {
     white-space: pre-wrap;
     word-break: break-word;
     position: relative;
-    overflow: hidden
+    overflow: hidden;
+    max-height: 420px;
+    overflow-y: auto; // le terminal défile quand il y a beaucoup de texte
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(0deg, rgba(209, 205, 183, .05) 0 1px, transparent 1px 3px);
+        pointer-events: none;
+    }
 }
 
-.term::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(0deg, rgba(209, 205, 183, .05) 0 1px, transparent 1px 3px);
-    pointer-events: none
+.prompt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: -12px; // colle la ligne de saisie au terminal (annule le gap de .main)
+    padding: 10px 18px;
+    background: $color-dark-background;
+    color: $color-background-primary;
+    border-top: 1px solid rgba(209, 205, 183, .2);
+    font: 14px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+    input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        color: inherit;
+        font: inherit;
+        caret-color: $color-background-primary;
+
+        &::placeholder {
+            color: $color-background-primary;
+            opacity: .4;
+        }
+    }
+}
+
+.input {
+    background: $color-dark-background;
+    color: $color-background-primary;
 }
 
 .term .dim {

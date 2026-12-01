@@ -25,22 +25,25 @@
 
     <main>
         <section class="wb-section">
-            <div class="grid">
-                <div class="wrap col-12">
-                    <div class="top"><i></i><span class="gt" data-t="Project Log">Project Log B2</span><span
-                            id="clock">00:00:00</span>
-                    </div>
-                    <div class="body">
-                        <nav id="menu">
-                        </nav>
-                        <div class="main">
-                            <div class="term" id="term"></div>
-                            <div class="bar" id="links"></div>
-                            <div class="bar">
-                                <button id="replay" class="btn btn--wb">Rejouer</button>
-                                <button id="skip" class="btn btn--wb" class="gt">Passer</button>
-                                <small id="speed" class="gt">Vitesse ×1</small>
-                            </div>
+            <canvas id="grid"></canvas>
+            <div class="wrap col-12">
+                <div class="top"><i></i><span class="gt" data-t="Project Log">Project Log B2</span><span
+                        id="clock">00:00:00</span>
+                </div>
+                <div class="body">
+                    <nav id="menu">
+                    </nav>
+                    <div class="main">
+                        <div class="term" id="term"></div>
+                        <form class="prompt" id="prompt" autocomplete="off">
+                            <span>&gt;</span>
+                            <input id="cmd" type="text" spellcheck="false" placeholder="tape help">
+                        </form>
+                        <div class="bar" id="links"></div>
+                        <div class="bar">
+                            <button id="replay" class="btn btn--wb">Rejouer</button>
+                            <button id="skip" class="btn btn--wb" class="gt">Passer</button>
+                            <small id="speed" class="gt">Vitesse ×1</small>
                         </div>
                     </div>
                 </div>

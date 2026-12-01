@@ -67,7 +67,7 @@
 
     const Perso = [
         {
-            n: 'Mangathèque', 
+            n: 'Mangathèque',
             git: 'https://github.com/h-raph/Librairy-mangatheque',
             site: 'https://mangatheque.alwaysdata.net/index.php',
             lines: [
@@ -79,7 +79,7 @@
                 ['> STATUT : en cours de développement', 'hl']]
         },
         {
-            n: 'Mini-jeu hacking', 
+            n: 'Mini-jeu hacking',
             site: 'http://127.0.0.1:5501/pages/miniGame.html',
             lines: [
                 ['> ACCESS ARCHIVE: HACKING_GAME', 'hl'],
@@ -95,16 +95,13 @@
     const annees = [
         { titre: '1ère année', projets: B1 },
         { titre: '2ème année', projets: B2 },
-        { titre: 'Projet personnel', projets: Perso}
+        { titre: 'Projet personnel', projets: Perso }
     ];
 
     const P = annees.flatMap(a => a.projets);
 
-    /* P[1].git = 'https://github.com/h-raph/Librairy-mangatheque';
-    P[1].site = 'https://mangatheque.alwaysdata.net/index.php'; */
-
     const term = document.getElementById('term'), menu = document.getElementById('menu'), lk = document.getElementById('links');
-    let run = 0, cur = 0, speed = 22, skip = false;
+    let run = 0, cur = -1, speed = 22, skip = false, out, busy = false;
     const sleep = ms => new Promise(r => setTimeout(r, skip ? 0 : ms));
     let k = 0;
     annees.forEach(a => {
@@ -120,11 +117,11 @@
         });
     });
     async function play(i) {
-        cur = i; const id = ++run; skip = false;
+        cur = i; const id = ++run; skip = false; busy = true;
         [...menu.querySelectorAll('button')].forEach((b, k) => b.classList.toggle('on', k === i));
         term.innerHTML = ''; lk.innerHTML = ''; term.classList.remove('shake'); void term.offsetWidth; term.classList.add('shake');
         const c = document.createElement('span'); c.className = 'cur';
-        const out = document.createElement('span'); term.append(out, c);
+        out = document.createElement('span'); term.append(out, c);
         const boot = ['[ BOOT ] YoRHa interface v2.0', '[ BOOT ] noyau chargé', '[ OK ] mémoire vérifiée .......... 100%', '[ OK ] liaison sécurisée établie', '[ WARN ] intrusion détectée, contournement...', '[ OK ] accès accordé', ''];
         const all = [...boot.map(t => [t, 'dim']), ...P[i].lines];
         for (const l of all) {
@@ -135,7 +132,7 @@
             out.appendChild(document.createTextNode('\n'));
             await sleep(160);
         }
-        if (id === run) showLinks(i);
+        if (id === run) { busy = false; showLinks(i); }
     }
     function showLinks(i) {
         const p = P[i]; lk.innerHTML = ''; if (!p.git && !p.site) return;
@@ -163,5 +160,96 @@
             requestAnimationFrame(f)
         })()
     })();
-    play(0);
+
+    function initTerm() {
+        term.innerHTML = '';
+        const c = document.createElement('span');
+        c.className = 'cur';
+        out = document.createElement('span');
+        term.append(out, c);
+    }
+
+    const cmd = document.getElementById('cmd');
+    let q = Promise.resolve();
+
+    async function print(lines, cls = '') {
+        for (const t of [].concat(lines)) {
+            const s = document.createElement('span');
+            if (cls) s.className = cls;
+            out.appendChild(s);
+            for (const ch of t) { s.textContent += ch; await sleep(8) }
+            out.appendChild(document.createTextNode('\n'));
+        }
+        term.scrollTop = term.scrollHeight;
+    }
+
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    async function exec(v) {
+        const [c, ...args] = norm(v).split(' ');
+        const arg = args.join(' ');
+        await print('> ' + v, 'dim');
+        switch (c) {
+            case 'help':
+                await print([
+                    'Commandes :',
+                    '  help ........ liste des commandes',
+                    '  ls .......... liste des projets',
+                    '  open <nom> .. ouvre un projet',
+                    '  git ......... ouvre le code du projet affiché',
+                    '  site ........ ouvre le site du projet affiché',
+                    '  whoami ...... qui es-tu ?',
+                    '  date ........ date et heure',
+                    '  skip ........ termine l’animation en cours',
+                    '  clear ....... efface l’écran'
+                ]);
+                break;
+            case 'ls':
+                await print(annees.flatMap(a => [a.titre + ' :', ...a.projets.map(p => '  - ' + p.n)]));
+                break;
+            case 'open': {
+                const idx = arg ? P.findIndex(p => norm(p.n).includes(arg)) : -1;
+                if (idx < 0) await print('projet introuvable : ' + (arg || '(aucun nom)'));
+                else play(idx);
+                break;
+            }
+
+            case 'git':
+            case 'site': {
+                const u = cur >= 0 ? P[cur][c] : null;
+                if (u) { window.open(u, '_blank', 'noopener'); await print('ouverture...') }
+                else await print(cur < 0 ? 'aucun projet ouvert (tape ls puis open <nom>)' : 'aucun lien pour ce projet');
+                break;
+            }
+
+            case 'whoami': await print('visiteur@archive'); break;
+
+            case 'date': await print(new Date().toLocaleString('fr-FR')); break;
+
+            case 'skip': await print('rien à passer'); break;
+
+            case 'hack':
+                term.classList.remove('shake'); void term.offsetWidth; term.classList.add('shake');
+                await print('ACCÈS REFUSÉ');
+                break;
+            case 'clear': out.textContent = ''; break;
+
+            default: await print('commande inconnue : ' + c + ' (tape help)');
+        }
+    }
+
+    document.getElementById('prompt').onsubmit = e => {
+        e.preventDefault();
+        const v = cmd.value.trim();
+        cmd.value = '';
+        if (!v) return;
+        if (norm(v) === 'skip' && busy) { skip = true; return }  // termine l’animation sans l’interrompre
+        run++; busy = false;                                      // toute autre commande coupe l’animation
+        q = q.then(() => exec(v));
+    };
+    term.onclick = () => cmd.focus();
+
+    document.getElementById('replay').onclick = () => { if (cur >= 0) play(cur) };
+
+    initTerm();
 })();

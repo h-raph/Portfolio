@@ -366,14 +366,46 @@ nav button.on::before {
   word-break: break-word;
   position: relative;
   overflow: hidden;
+  max-height: 420px;
+  overflow-y: auto;
 }
-
 .term::before {
   content: "";
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(0deg, rgba(209, 205, 183, 0.05) 0 1px, transparent 1px 3px);
   pointer-events: none;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -12px;
+  padding: 10px 18px;
+  background: #454138;
+  color: #d1cdb7;
+  border-top: 1px solid rgba(209, 205, 183, 0.2);
+  font: 14px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  font: inherit;
+  caret-color: #d1cdb7;
+}
+.prompt input::placeholder {
+  color: #d1cdb7;
+  opacity: 0.4;
+}
+
+.input {
+  background: #454138;
+  color: #d1cdb7;
 }
 
 .term .dim {
