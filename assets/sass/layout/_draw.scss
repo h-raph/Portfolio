@@ -68,12 +68,22 @@
 
 .modele {
     display: block;
-    width: clamp(4rem, 18vw, 6.5rem);
-    height: clamp(4rem, 18vw, 6.5rem);
+    width: clamp(3.2rem, 12vw, 5rem);
+    height: clamp(3.2rem, 12vw, 5rem);
     // écrit entre #{" "} : sinon Sass peut tenter de diviser clamp(…) par 1
-    font: #{"400 clamp(3.8rem, 17vw, 6.2rem)/1"} $f-pinceau;
+    font: #{"400 clamp(3rem, 11vw, 4.8rem)/1"} $f-pinceau;
     text-align: center;
     color: var(--encre);
+
+    // le modèle « >_ » (page dev) est écrit en police à chasse fixe
+    &--code {
+        display: grid;
+        place-items: center;
+        font: #{"700 clamp(2.2rem, 9vw, 3.6rem)/1"} ui-monospace,
+        Menlo,
+        Consolas,
+        monospace;
+    }
 }
 
 #aide-dessin p {
@@ -168,3 +178,4 @@
         opacity: 0;
     }
 }
+

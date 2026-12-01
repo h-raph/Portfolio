@@ -113,7 +113,7 @@
 }
 
 .header {
-  padding: 1.5rem 0;
+  padding: 1rem 0;
 }
 .header__nav {
   display: flex;
@@ -623,11 +623,16 @@ nav button.on::before {
 
 .modele {
   display: block;
-  width: clamp(4rem, 18vw, 6.5rem);
-  height: clamp(4rem, 18vw, 6.5rem);
-  font: 400 clamp(3.8rem, 17vw, 6.2rem)/1 "Ma Shan Zheng", "Cormorant Garamond", serif;
+  width: clamp(3.2rem, 12vw, 5rem);
+  height: clamp(3.2rem, 12vw, 5rem);
+  font: 400 clamp(3rem, 11vw, 4.8rem)/1 "Ma Shan Zheng", "Cormorant Garamond", serif;
   text-align: center;
   color: var(--encre);
+}
+.modele--code {
+  display: grid;
+  place-items: center;
+  font: 700 clamp(2.2rem, 9vw, 3.6rem)/1 ui-monospace, Menlo, Consolas, monospace;
 }
 
 #aide-dessin p {
