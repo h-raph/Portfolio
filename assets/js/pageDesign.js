@@ -2,8 +2,8 @@ const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if (!calme) document.documentElement.classList.add('pret');
 const racine = document.documentElement;
 
-// Pages ouvertes par les gestes « maison » et « >_ » : à adapter à ton site
-const PAGES = { accueil: '../index.html', dev: '../pages/pageWebDev.html' };
+// Pages ouvertes par les sinogrammes 门 (porte) et 网 (web, réseau) : à adapter à ton site
+const PAGES = { accueil: '../index.html', web: '../pages/pageWebDev.html' };
 const modeDessin = () => document.body.classList.contains('dessin');
 
 // ---------- thème clair / sombre (mémorisé si le navigateur l'autorise)
@@ -66,8 +66,7 @@ if (!calme) {
 const t = document.getElementById('toast');
 document.getElementById('save').addEventListener('click', () => { t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800) }); */
 
-// ---------- reconnaissance de gestes : cercle, 日 (soleil), 夜 (nuit), maison (accueil) et >_ (page dev)
-// Reconnaissance de gestes par structure : cercle, 日 (soleil), 夜 (nuit)
+// ---------- reconnaissance de gestes par structure : cercle, 日 (soleil), 夜 (nuit), 门 (accueil) et 网 (page web)
 function reconnaitre(traits) {
     traits = traits.filter(t => t.length > 1);
     const pts = traits.flat();
@@ -97,24 +96,6 @@ function reconnaitre(traits) {
     };
     const nb = c => c.filter(Boolean).length;
 
-    // maison : toit pointu, deux murs droits, un sol (en un ou plusieurs traits)
-    if (traits.length <= 6 && ratio > .6 && ratio < 1.8) {
-        const part = (xa, xb, ya, yb) => dense.filter(p => p.x >= xa && p.x <= xb && p.y >= ya && p.y <= yb).length;
-        const sommet = couv('x', 0, .12)[2] && part(0, .25, 0, .12) + part(.75, 1, 0, .12) <= 2;
-        const toit = part(.15, .4, .2, .42) >= 2 && part(.6, .85, .2, .42) >= 2;
-        const murG = couv('y', 0, .25), murD = couv('y', .75, 1), sol = couv('x', .82, 1);
-        const centre = part(.3, .7, .45, .8) / dense.length < .2;
-        // un mur est droit : ses points ont presque tous le même x (une diagonale de triangle, non)
-        const mur = g => {
-            const pts = dense.filter(p => (g ? p.x < .3 : p.x > .7) && p.y > .5 && p.y < .85); if (pts.length < 4) return { ecart: 9, pente: 9 };
-            const xs = pts.map(p => p.x), ys = pts.map(p => p.y), mx = xs.reduce((a, v) => a + v, 0) / xs.length, my = ys.reduce((a, v) => a + v, 0) / ys.length;
-            const vy = ys.reduce((a, v) => a + (v - my) ** 2, 0) || 1, cv = xs.reduce((a, v, i) => a + (v - mx) * (ys[i] - my), 0);
-            return { ecart: Math.max(...xs) - Math.min(...xs), pente: Math.abs(cv / vy) }
-        };
-        const mg = mur(true), md = mur(false);
-        const droits = mg.ecart <= .2 && md.ecart <= .2 && mg.pente <= .3 && md.pente <= .3;   // une diagonale de triangle penche à ~0,5
-        if (sommet && toit && droits && murG[3] && murG[4] && murD[3] && murD[4] && nb(sol) >= 3 && sol[2] && centre) return { nom: 'maison', cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, taille: Math.max(w, h), box: [x0, y0, x1, y1] };
-    }
     let echecCercle = null;
     // cercle : un seul trait qui tourne d'environ un tour, sans angles, ouvert ou chevauché
     if (traits.length === 1) {
@@ -157,6 +138,22 @@ function reconnaitre(traits) {
         return { ex: (b - a) / (w || 1), ey: (d - c) / (h || 1), cx: ((a + b) / 2 - x0) / (w || 1), cy: ((c + d) / 2 - y0) / (h || 1), long: Math.hypot(b - a, d - c) / Math.max(w, h) }
     });
     const barreH = g => g.ex >= .55 && (g.ey * h) / (g.ex * w || 1) <= .28;
+    const zone = (xa, xb, ya, yb) => dense.filter(p => p.x >= xa && p.x <= xb && p.y >= ya && p.y <= yb).length;
+    // 网 (web) : cadre 冂 ouvert en bas (montant gauche, haut, montant droit) et deux 乂 en diagonale à l'intérieur
+    if (traits.length >= 3 && traits.length <= 8 && ratio > .5 && ratio < 1.7) {
+        const gauche = geo.some(g => g.ey >= .7 && g.ex <= .22 && g.cx < .25);
+        const droite = nb(couv('y', .8, 1)) >= 4, haut = nb(couv('x', 0, .18)) >= 4;
+        const ouvert = !couv('x', .9, 1)[2];                       // pas de barre en bas au milieu (sinon c'est 日)
+        const diag = geo.filter(g => g.cx > .15 && g.cx < .85 && g.cy > .25 && g.cy < .85 && g.long >= .12 && g.long <= .7 && g.ex >= .1 && g.ey >= .12).length;
+        if (gauche && droite && haut && ouvert && diag >= 2) return { nom: 'web', cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, taille: Math.max(w, h), box };
+    }
+    // 门 (porte -> accueil) : un point en haut à gauche, un montant gauche, puis le haut qui retombe à droite ; dedans, rien
+    if (traits.length >= 2 && traits.length <= 4 && ratio > .4 && ratio < 1.6) {
+        const gauche = geo.some(g => g.ey >= .6 && g.ex <= .25 && g.cx < .3);
+        const droite = nb(couv('y', .78, 1)) >= 4, haut = nb(couv('x', 0, .22).slice(1)) >= 3;
+        const vide = zone(.3, .7, .3, .9) / dense.length < .06, ouvert = !couv('x', .9, 1)[2];
+        if (gauche && droite && haut && vide && ouvert) return { nom: 'accueil', cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, taille: Math.max(w, h), box };
+    }
     // 日 : cadre + barre au milieu, 2 à 6 traits
     if (traits.length <= 6 && ratio > .4 && ratio < 1.6) {
         const haut = nb(couv('x', 0, .25)) >= 4, bas = nb(couv('x', .75, 1)) >= 4;
@@ -173,27 +170,6 @@ function reconnaitre(traits) {
         const petits = geo.filter(g => g.long <= .3).length >= 2;
         const bas = nb(couv('x', .42, 1)) >= 4;
         if (barre && vertG && petits && bas) return { nom: 'nuit', cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, taille: Math.max(w, h), box };
-    }
-    // >_ (invite de commande) : un chevron « > » et un tiret bas « _ » à droite, en bas
-    if (traits.length >= 2 && traits.length <= 4 && ratio > .6 && ratio < 3.2) {
-        const cand = geo.map((g, i) => ({ g, i })).filter(({ g }) => g.ex >= .15 && g.ey * h <= .45 * g.ex * w && g.cy > .6 && g.cx > .4).sort((a, b) => b.g.cx - a.g.cx)[0];
-        if (cand) {
-            const reste = traits.filter((_, i) => i !== cand.i).flat();
-            if (reste.length > 3) {
-                const c0 = Math.min(...reste.map(p => p.x)), c1 = Math.max(...reste.map(p => p.x)), d0 = Math.min(...reste.map(p => p.y)), d1 = Math.max(...reste.map(p => p.y));
-                const cw = c1 - c0, ch = d1 - d0;
-                if (ch >= .45 * h && cw / (ch || 1) > .3 && cw / (ch || 1) < 1.3) {
-                    const u = p => (p.x - c0) / cw, v = p => (p.y - d0) / ch;
-                    const haut = reste.filter(p => v(p) < .2), bas = reste.filter(p => v(p) > .8);
-                    const okH = haut.length && Math.max(...haut.map(u)) <= .7, okB = bas.length && Math.max(...bas.map(u)) <= .7;
-                    const apex = reste.some(p => v(p) > .35 && v(p) < .65 && u(p) >= .75);
-                    const vide = reste.filter(p => v(p) > .35 && v(p) < .65 && u(p) < .3).length / reste.length < .06;
-                    const us = traits[cand.i], ux = us.reduce((a, p) => a + p.x, 0) / us.length, uy = us.reduce((a, p) => a + p.y, 0) / us.length;
-                    const place = ux >= c0 + .6 * cw && uy >= d0 + .7 * ch;
-                    if (okH && okB && apex && vide && place) return { nom: 'dev', cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, taille: Math.max(w, h), box };
-                }
-            }
-        }
     }
     return echecCercle ? { echec: echecCercle } : null;
 }
@@ -259,23 +235,23 @@ document.querySelectorAll('.rouleau-btn').forEach(b => b.addEventListener('click
         effacer(); cx.strokeStyle = couleur('--cinabre'); cx.lineWidth = 7; cx.lineCap = 'round'; cx.lineJoin = 'round';
         brut.forEach(tr => { cx.beginPath(); tr.forEach((p, i) => i ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y)); cx.stroke() });
         const s = document.createElement('div'); s.className = 'tampon'; s.setAttribute('aria-hidden', 'true');
-        s.textContent = { nuit: '夜', jour: '日', cercle: '円', maison: '家', dev: '码' }[r.nom];
+        s.textContent = { nuit: '夜', jour: '日', cercle: '円', accueil: '门', web: '网' }[r.nom];
         s.style.left = Math.min(r.box ? r.box[2] + 8 : r.cx, W - 64) + 'px'; s.style.top = Math.min((r.box ? r.box[3] : r.cy) - 24, H - 110) + 'px';
         document.body.appendChild(s); setTimeout(() => s.remove(), 1900);
         setTimeout(() => {
             if (r.nom === 'nuit') changerTheme('sombre', r.cx, r.cy);
             else if (r.nom === 'jour') changerTheme('clair', r.cx, r.cy);
-            else if (r.nom === 'maison') aller('accueil');
-            else if (r.nom === 'dev') aller('dev');
+            else if (r.nom === 'accueil') aller('accueil');
+            else if (r.nom === 'web') aller('web');
             else goutte(r.cx, r.cy, r.taille);
             setTimeout(() => { if (!traits.length && !courant) effacer() }, 1200);
         }, 600);
     };
 
-    // maison -> accueil, >_ -> page dev
+    // 门 -> accueil, 网 -> page web
     const aller = cle => {
-        const url = PAGES[cle], nom = cle === 'accueil' ? 'l’accueil' : 'la page dev';
-        if (!url) { dire('Page non configurée pour ' + nom + ' (voir PAGES dans script.js)'); return }
+        const url = PAGES[cle], nom = cle === 'accueil' ? 'l’accueil' : 'la page web';
+        if (!url) { dire('Page non configurée pour ' + nom + ' (voir PAGES dans pageDesign.js)'); return }
         dire('Direction ' + nom);
         setTimeout(() => { location.href = url }, 700);
     };
@@ -298,6 +274,7 @@ document.querySelectorAll('.rouleau-btn').forEach(b => b.addEventListener('click
     // le cercle fait tomber une grande goutte d'encre, avec des gouttelettes autour
     const goutte = (x, y, taille) => {
         dire('Une goutte d’encre');
+        dispatchEvent(new CustomEvent('encre:goutte', { detail: { x, y, taille } })); // le paysage 3D (encre3D.js) la reçoit aussi
         const s = Math.min(520, Math.max(180, taille * 1.3));
         const g = document.createElement('div'); g.className = 'splash';
         g.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px`;

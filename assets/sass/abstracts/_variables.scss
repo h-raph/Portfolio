@@ -11,16 +11,14 @@ sans-serif;
 // =========== DA Encre Chinois ===========
 // Palette
 $themes: (
-    clair: (
-        papier: #ffffff,
+    clair: (papier: #ffffff,
         papier2: #f4f4f4,
         encre: #1d2023,
         lavis: #6e736e,
         cinabre: #d4574d,
         celadon: #5c857f,
     ),
-    sombre: (
-        papier: #1d2023,
+    sombre: (papier: #1d2023,
         papier2: #272b2f,
         encre: #e6e1d2,
         lavis: #8f948f,
@@ -49,24 +47,104 @@ $c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700
 
 
 // =========== LO-FI Chat ===========
-$bg: #ecd5bd;
-$bg2: #dfc0a0;
-$card: #f7e8d6;
-$ink: #3b2318;
-$mute: #7a5640;
-$line: #3b2318;
-$accent: #d9742b;
+// Deux thèmes (déc. 2026) : « nuit » (bleu nuit, par défaut) et « clair » (l'ancienne palette beige d'automne).
+// Les couleurs sont des variables CSS (--ac-*) : le bouton soleil/lune de l'en-tête (theme.js)
+// pose data-theme="clair" sur <html> et tout change sans recompiler.
+// Les variables Sass ci-dessous pointent juste vers ces variables CSS.
+$nuit: (
+    bg: #141d33,
+    bg2: #0b1222,
+    card: #1f2b47,
+    ink: #f1e7d6,
+    mute: #a8b2c8,
+    accent: #e8873e,
+    cat: #0b1222,
+    bd: rgba(241, 231, 214, .13),
+    sh: (0 10px 28px rgba(3, 6, 15, .5)),
+    // ambiances (dégradés, halos…)
+    lueur: rgba(150, 175, 235, .14), // clair de lune en haut à droite
+    lueur2: rgba(181, 64, 42, .10),
+    lueur-hero: rgba(150, 175, 235, .09),
+    entete: rgba(20, 29, 51, .85),
+    entete-ombre: (0 4px 14px rgba(0, 0, 0, .25)),
+    papier1: #2a3556, // papier peint de la fenêtre
+    papier2: #1a2340,
+    surligne1: rgba(217, 116, 43, .6),
+    surligne2: rgba(181, 87, 58, .5),
+    pied1: #1d2a4f, // ciel du pied de page : nuit étoilée
+    pied2: #2e3263,
+    pied3: #0d1328,
+    pied-bas: #090e1d,
+    playlist1: #1c2747,
+    playlist2: #0d1428,
+);
+$clair: (
+    bg: #ecd5bd,
+    bg2: #dfc0a0,
+    card: #f7e8d6,
+    ink: #3b2318,
+    mute: #7a5640,
+    accent: #d9742b,
+    cat: #3b2318,
+    bd: rgba(59, 35, 24, .22),
+    sh: (0 8px 22px rgba(80, 40, 15, .16)),
+    lueur: rgba(230, 162, 60, .28), // soleil d'automne
+    lueur2: rgba(181, 64, 42, .14),
+    lueur-hero: rgba(242, 179, 107, .45),
+    entete: rgba(236, 213, 189, .85),
+    entete-ombre: (0 4px 14px rgba(80, 40, 15, .08)),
+    papier1: #f3dcc0,
+    papier2: #e7c39c,
+    surligne1: rgba(230, 162, 60, .7),
+    surligne2: rgba(242, 179, 107, .55),
+    pied1: #e9a56a, // coucher de soleil
+    pied2: #b5573a,
+    pied3: #6b2a18,
+    pied-bas: #4a1d10,
+    playlist1: #4a2516,
+    playlist2: #2b1710,
+);
+
+@mixin palette($p) {
+    @each $nom, $valeur in $p {
+        --ac-#{$nom}: #{$valeur};
+    }
+}
+
+$bg: var(--ac-bg);
+$bg2: var(--ac-bg2);
+$card: var(--ac-card);
+$ink: var(--ac-ink);
+$mute: var(--ac-mute);
+$line: $ink;
+$accent: var(--ac-accent);
 $pink: #e0805f;
 $mint: #9aa63f;
 $sky1: #f2b36b;
 $sky2: #b5573a;
-$cat: #3b2318;
+$cat: var(--ac-cat);
 $eye: #f2c14e;
-$bd: rgba(59, 35, 24, .22);
-$sh: 0 8px 22px rgba(80, 40, 15, .16);
-$disp: 'Fraunces', Georgia, serif;
-$body: 'Nunito', system-ui, sans-serif;
-$hand: 'Caveat', 'Comic Sans MS', cursive;
+$bd: var(--ac-bd);
+$sh: var(--ac-sh);
+
+$font-titre: 'Fraunces', Georgia, serif;
+$font-texte: 'Nunito', system-ui, sans-serif;
+$font-main: 'Caveat', cursive; // écriture à la main
+$leaf-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C32 8 38 20 20 38 2 20 8 8 20 2z'/%3E%3C/svg%3E");
+
+:root {
+    @include palette($nuit);
+    --ac-sky1: #f2b36b;
+    --ac-sky2: #b5573a;
+    color-scheme: dark;
+}
+
+// thème clair choisi avec le bouton de l'en-tête
+:root[data-theme="clair"] {
+    @include palette($clair);
+    color-scheme: light;
+}
+
 // ============================================
 
 // # Grid

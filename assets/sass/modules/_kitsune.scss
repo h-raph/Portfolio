@@ -1,0 +1,202 @@
+@use '../abstracts/variables' as *;
+
+/* ================ LE KITSUNE, MASCOTTE DU PORTFOLIO ================
+ * Le même dessin que sur l'écran de chargement (classes .renard__*), injecté par kitsune.js
+ * dans chaque <div class="kitsune kitsune--…" data-kitsune="assis|couche">.
+ * Les poses (assis / couché) réutilisent les règles de _overlay.scss.
+ * Ici : la taille, la place, et les couleurs de chaque DA via les variables --kit-*.
+ */
+
+.kitsune {
+    // ----- palette par défaut : fourrure blanche, marques rouges, flammes bleues -----
+    --kit-f1: #fdfaf3; // dos
+    --kit-f2: #efe8dc;
+    --kit-f3: #cfc5b6; // ventre
+    --kit-l1: #d9d1c4; // côté éloigné
+    --kit-l2: #a99f92;
+    --kit-q: #f3d9cf; // queues avant la pointe rouge
+    --kit-rouge: #c43a2f;
+    --kit-rouge-loin: #8e2a22;
+    --kit-feu: #8fc4ff;
+    --kit-feu-coeur: #e9f4ff;
+    --kit-poil: #d2c9bb;
+    --kit-oeil: #e6a23c;
+    --kit-nez: #2a1c17;
+    --kit-langue: #e0805f;
+    --kit-contour: #b8ad9d; // trait fin autour des formes
+    --kit-contour-loin: #958b7f;
+    --kit-reflet: #ffffff; // reflets (dos, museau, œil)
+    --kit-ombre: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
+
+    display: block;
+    width: 180px;
+    aspect-ratio: 96 / 56;
+    cursor: pointer;
+    filter: var(--kit-ombre);
+    -webkit-tap-highlight-color: transparent;
+
+    .renard {
+        position: static;
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    // posé ailleurs, il reste digne : pas de langue qui pend
+    .renard__langue {
+        opacity: 0 !important;
+    }
+
+    // au survol, les flammes s'avivent
+    .renard__feux {
+        transition: filter .3s ease;
+    }
+
+    &:hover .renard__feux {
+        filter: drop-shadow(0 0 3px var(--kit-feu)) drop-shadow(0 0 8px var(--kit-feu));
+    }
+}
+
+// couché, il respire doucement
+.kitsune--couche .renard__corps {
+    animation: kitsune-souffle 3.6s ease-in-out infinite !important;
+}
+
+@keyframes kitsune-souffle {
+    0%, 100% { transform: translateY(17px) scaleY(1); }
+    50% { transform: translateY(16.6px) scaleY(1.025); }
+}
+
+// ----- accueil : le thème clair (fond beige) demande un contour pour la fourrure blanche -----
+:root[data-theme="clair"] .kitsune--lofi {
+    --kit-ombre: drop-shadow(0 0 .7px rgba(59, 35, 24, .6)) drop-shadow(0 5px 8px rgba(80, 40, 15, .22));
+    --kit-feu: #6fa8e8;
+}
+
+// ----- page Design : peint à l'encre (suit le thème clair / sombre de la page) -----
+.kitsune--encre {
+    --kit-f1: var(--encre);
+    --kit-f2: color-mix(in srgb, var(--encre) 88%, var(--lavis));
+    --kit-f3: color-mix(in srgb, var(--encre) 65%, var(--lavis));
+    --kit-l1: var(--lavis);
+    --kit-l2: color-mix(in srgb, var(--lavis) 70%, var(--papier));
+    --kit-q: color-mix(in srgb, var(--encre) 55%, var(--cinabre));
+    --kit-rouge: var(--cinabre);
+    --kit-rouge-loin: var(--cinabre);
+    --kit-feu: var(--cinabre);
+    --kit-feu-coeur: var(--papier);
+    --kit-poil: var(--lavis);
+    --kit-oeil: var(--cinabre);
+    --kit-nez: var(--encre);
+    --kit-contour: var(--encre);
+    --kit-contour-loin: var(--lavis);
+    --kit-reflet: var(--papier);
+    --kit-ombre: url(#rough); // bord irrégulier, comme un coup de pinceau
+}
+
+// ----- page Web/Data : unité YoRHa, aplats beige et brun -----
+.kitsune--nier {
+    --kit-f1: #{$color-text};
+    --kit-f2: #{$color-text};
+    --kit-f3: #5c574b;
+    --kit-l1: #6e6a5d;
+    --kit-l2: #6e6a5d;
+    --kit-q: #{$color-text};
+    --kit-rouge: #{$color-background-secondary};
+    --kit-rouge-loin: #{$color-background-button};
+    --kit-feu: #{$color-text};
+    --kit-feu-coeur: #{$color-background-secondary};
+    --kit-poil: #5c574b;
+    --kit-oeil: #{$color-background-secondary};
+    --kit-nez: #{$color-background-secondary};
+    --kit-contour: #{$color-text};
+    --kit-contour-loin: #{$color-text};
+    --kit-reflet: #6e6a5d;
+    --kit-ombre: drop-shadow(6px 6px 0 rgba(69, 65, 56, .25)); // ombre décalée, comme les cubes de la page
+}
+
+// ================ LES PLACES DU KITSUNE ================
+
+// Accueil, pied de page : assis sur la colline de droite, il regarde la nuit
+.pied__kitsune {
+    position: absolute;
+    z-index: 2;
+    right: 9%;
+    bottom: clamp(86px, 9vw, 120px);
+    width: clamp(120px, 14vw, 180px);
+
+    @media (max-width: 640px) {
+        right: 4%;
+        bottom: 96px;
+        width: 110px;
+    }
+}
+
+// Accueil, playlist : couché sur le haut de la pochette, il écoute (la queue bat la mesure pendant la lecture)
+.album__kitsune {
+    position: absolute;
+    z-index: 3;
+    left: 6%;
+    top: 0;
+    width: 46%;
+    max-width: 170px;
+    transform: translateY(-86%) rotate(-3deg); // suit l'inclinaison de la pochette
+
+    .est-en-lecture & .renard__queue {
+        animation: kitsune-mesure .9s ease-in-out infinite alternate !important;
+    }
+
+    // sur téléphone, le haut de la pochette passe sous l'en-tête : on le laisse au pied de page
+    @media (max-width: 860px) {
+        display: none;
+    }
+}
+
+@keyframes kitsune-mesure {
+    from { transform: rotate(8deg); }
+    to { transform: rotate(22deg); }
+}
+
+// Page Design : assis à côté du titre, comme une peinture
+.ds-hero__kitsune {
+    grid-column: 2;
+    width: clamp(150px, 20vw, 240px);
+    margin-top: clamp(16px, 4vh, 40px);
+}
+
+// Page Web/Data : l'unité kitsune veille à droite de l'intro
+.wb-intro {
+    position: relative;
+}
+
+.wb-intro__kitsune {
+    position: absolute;
+    right: 24px;
+    top: 0;
+    width: 200px;
+
+    &::after {
+        content: "// Unité Kitsune : en veille";
+        display: block;
+        margin-top: 4px;
+        font: 11px/1 monospace;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        text-align: right;
+        white-space: nowrap;
+        color: $color-text;
+        opacity: .7;
+    }
+
+    @media (max-width: 900px) {
+        position: static;
+        margin: 18px 0 0 auto;
+        width: 150px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kitsune * {
+        animation: none !important;
+    }
+}

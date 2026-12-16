@@ -7,24 +7,76 @@
     <title>Portfolio WEB/Développement</title>
 
     <link rel="stylesheet" href="../assets/css/mainStyle.css"> <!--Style commun à toute les pages-->
-    <link rel="stylesheet" href="../assets/css/styleWeb.css"> <!--Style de la page-->
-
 
     <script src="../assets/js/pageWeb.js"></script>
-    <script src="../assets/js/projetWeb.js" defer></script>
-
+    <script src="../assets/js/terminal.js" defer></script>
+    <script src="../assets/js/webDev.js" defer></script>
+    <!-- le kitsune du portfolio, ici en unité YoRHa -->
+    <script src="../assets/js/kitsune.js" defer></script>
 </head>
 
 <body class="wb-body">
-    <header class="wb-header header">
-        <nav class="header__nav">
-            <a href="../index.html" class="wb-header__link header__link">Accueil</a>
-            <a href="./pageWebDev.html" class="wb-header__link header__link is-active">Web/Data</a>
+    <!-- coins de l'interface façon YoRHa -->
+    <span class="corner c1" aria-hidden="true"></span>
+    <span class="corner c2" aria-hidden="true"></span>
+
+    <!-- ===== EN-TÊTE façon interface YoRHa (collant en haut, voir _header.scss) ===== -->
+    <header class="wb-header" data-wb-entete>
+        <a class="wb-header__logo" href="../index.html" aria-label="Raphaël Banquetti, retour à l'accueil">
+            <span class="wb-puce" aria-hidden="true"></span>
+            <span class="wb-header__nom">R.Banquetti</span>
+            <span class="wb-header__unite" aria-hidden="true">// Archive 02</span>
+        </a>
+        <nav class="wb-header__nav" aria-label="Navigation principale">
+            <a class="wb-header__lien" href="../index.html"><span class="wb-header__num" aria-hidden="true">00</span>Accueil</a>
+            <a class="wb-header__lien" href="#terminal" data-spy><span class="wb-header__num" aria-hidden="true">01</span>Terminal</a>
+            <a class="wb-header__lien" href="#archives" data-spy><span class="wb-header__num" aria-hidden="true">02</span>Archives</a>
+            <a class="wb-header__lien" href="./pageDesign.html"><span class="wb-header__num" aria-hidden="true">03</span>Design</a>
+            <a class="wb-header__lien" href="../index.html#contact"><span class="wb-header__num" aria-hidden="true">04</span>Contact</a>
         </nav>
+        <!-- barre de progression de lecture de la page -->
+        <i class="wb-header__progres" aria-hidden="true"></i>
     </header>
 
     <main>
-        <section class="wb-section">
+        <!-- ===== INTRO ===== -->
+        <section class="wb-intro">
+            <p class="wb-intro__code"><span class="wb-puce" aria-hidden="true"></span>YoRHa // Unité R.B // Archive 02
+            </p>
+            <h1 class="wb-intro__titre gt" data-decode>Archives Web / Data</h1>
+            <p class="wb-intro__texte">
+                Journal des projets réalisés pendant mon bachelor à La Manu, et à côté.
+                Sélectionnez une archive dans le terminal, ou parcourez l'index plus bas.
+            </p>
+            <!-- les chiffres sont calculés à partir des projets (webDev.js) -->
+            <dl class="wb-stats">
+                <div class="wb-stats__case">
+                    <dt>Archives</dt>
+                    <dd class="gt" data-compte="projets">00</dd>
+                </div>
+                <div class="wb-stats__case">
+                    <dt>Années</dt>
+                    <dd class="gt" data-compte="annees">00</dd>
+                </div>
+                <div class="wb-stats__case">
+                    <dt>Technologies</dt>
+                    <dd class="gt" data-compte="tags">00</dd>
+                </div>
+                <div class="wb-stats__case">
+                    <dt>Statut</dt>
+                    <dd class="wb-stats__ok">En ligne</dd>
+                </div>
+            </dl>
+            <div class="kitsune kitsune--nier wb-intro__kitsune" data-kitsune="assis"></div>
+        </section>
+
+        <!-- ===== TERMINAL ===== -->
+        <div class="wb-titre-section">
+            <span class="wb-titre-section__num">01</span>
+            <h2 class="gt">Terminal</h2>
+            <i class="wb-titre-section__ligne" aria-hidden="true"></i>
+        </div>
+        <section class="wb-section" id="terminal">
             <canvas id="grid"></canvas>
             <div class="wrap col-12">
                 <div class="top"><i></i><span class="gt" data-t="Project Log">Project Log B2</span><span
@@ -37,19 +89,41 @@
                         <div class="term" id="term"></div>
                         <form class="prompt" id="prompt" autocomplete="off">
                             <span>&gt;</span>
-                            <input id="cmd" type="text" spellcheck="false" placeholder="tape help">
+                            <input id="cmd" type="text" spellcheck="false" placeholder="tape help"
+                                aria-label="Commande du terminal">
                         </form>
                         <div class="bar" id="links"></div>
                         <div class="bar">
                             <button id="replay" class="btn btn--wb">Rejouer</button>
-                            <button id="skip" class="btn btn--wb" class="gt">Passer</button>
+                            <button id="skip" class="btn btn--wb">Passer</button>
                             <small id="speed" class="gt">Vitesse ×1</small>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- ===== INDEX DES ARCHIVES : les fiches sont créées par webDev.js à partir des projets ===== -->
+        <section class="wb-archives" id="archives" aria-labelledby="titre-archives">
+            <div class="wb-titre-section">
+                <span class="wb-titre-section__num">02</span>
+                <h2 class="gt" id="titre-archives">Index des archives</h2>
+                <i class="wb-titre-section__ligne" aria-hidden="true"></i>
+            </div>
+            <div class="wb-filtres" role="group" aria-label="Filtrer les archives">
+                <button class="wb-filtre" type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+            </div>
+            <div class="wb-cartes" id="cartes"></div>
+        </section>
     </main>
+
+    <!-- ===== BARRE D'ÉTAT ===== -->
+    <footer class="wb-pied">
+        <span><span class="wb-puce" aria-hidden="true"></span>Système : OK</span>
+        <span id="pied-archives">Archives : --</span>
+        <span>© 2026 Raphaël Banquetti</span>
+        <a href="../index.html">&gt; Retour à l'accueil</a>
+    </footer>
 
     <button id="btn-dessin" type="button" aria-pressed="false" aria-label="Dessiner un geste"
         title="Dessiner un geste"><span aria-hidden="true"><a href="pageDesign.html">筆</a></span></button>

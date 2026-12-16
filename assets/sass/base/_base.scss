@@ -52,16 +52,87 @@
 
 .ac-body {
     margin: 0;
-    font-family: $body;
-    background: $bg2;
-    color: $ink;
-    overflow-x: hidden;
+    background:
+        radial-gradient(60rem 30rem at 85% -5%, var(--ac-lueur), transparent 60%), // lune (nuit) ou soleil (clair)
+        radial-gradient(50rem 30rem at -10% 45%, var(--ac-lueur2), transparent 60%),
+        var(--ac-bg);
+    color: var(--ac-ink);
+    font: 400 1.05rem/1.7 $font-texte;
+    -webkit-font-smoothing: antialiased;
 
-    &::before {
-        content: "";
-        position: fixed;
-        inset: 0 0 auto;
-        z-index: 46;
-        background: $card;
+    ::selection {
+        background: var(--ac-accent);
+        color: #2b1710;
+    }
+
+    :focus-visible {
+        outline: 3px dashed var(--ac-accent);
+        outline-offset: 3px;
+    }
+
+    // conteneur centré des sections de l'accueil (le rideau, lui, prend toute la largeur)
+    .ac-conteneur {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 32px);
+    }
+
+    h1,
+    h2 {
+        font-family: $font-titre;
+        line-height: 1.1;
+        margin: 0 0 .6em;
+    }
+
+    h1 {
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        font-weight: 800;
+
+        &::after {
+            // petite feuille après le titre
+            content: "";
+            display: inline-block;
+            width: .55em;
+            height: .55em;
+            margin-left: .3em;
+            background: var(--ac-accent);
+            transform: rotate(20deg);
+            -webkit-mask: $leaf-mask center / contain no-repeat;
+            mask: $leaf-mask center / contain no-repeat;
+        }
+    }
+
+    p {
+        max-width: 62ch;
+        margin: 0 0 1rem;
+    }
+}
+
+.ac-photo {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid var(--ac-bd);
+    box-shadow: var(--ac-sh);
+    background: linear-gradient(var(--ac-sky2), var(--ac-sky1));
+
+    svg,
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 14px;
+        text-align: center;
+        font: 600 1.35rem $font-main;
+        color: #fff3df;
     }
 }

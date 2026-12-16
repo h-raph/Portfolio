@@ -1,0 +1,115 @@
+@use '../abstracts/variables' as *;
+
+/* ================ SCÈNES 3D (three.js) ================
+ * Chaque scène ajoute une classe quand elle a bien démarré (rideau--3d, fenetre--3d, ds-body--3d).
+ * Sans WebGL / sans three.js / avec « réduire les animations », ces classes ne sont pas posées
+ * et la version d'avant (SVG, rideau de feuilles) reste affichée.
+ */
+
+// ---------- Transition : la porte 3D remplace le rideau de feuilles (porte3D.js) ----------
+.porte3d {
+    position: absolute;
+    inset: 0;
+    z-index: 1; // au-dessus du terminal, sous le panneau « Mes projets »
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.rideau--3d {
+
+    .half,
+    .rideau__envol,
+    .rideau__lueur {
+        display: none;
+    }
+}
+
+// ---------- Accueil : le diorama 3D de ma chambre remplace le dessin de la fenêtre (diorama3D.js) ----------
+.fenetre--3d {
+    // fond doux derrière la maquette (plus de rayures de papier peint)
+    background:
+        radial-gradient(circle at 60% 35%, rgba(251, 227, 166, .55), transparent 60%),
+        linear-gradient(var(--ac-papier1), var(--ac-papier2));
+
+    >svg {
+        display: none;
+    }
+
+    .salon3d {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+// thème clair : un ciel d'hiver bleu-gris derrière le diorama (version claire du .blend).
+// Le bleu froid fait ressortir les murs beiges et le socle marron, au lieu de beige sur beige.
+:root[data-theme="clair"] .fenetre--3d {
+    background:
+        radial-gradient(circle at 78% 14%, rgba(255, 226, 170, .85), rgba(255, 226, 170, 0) 30%), // soleil bas
+        radial-gradient(ellipse 70% 22% at 50% 92%, rgba(59, 35, 24, .28), transparent 70%),     // ombre sous le socle
+        linear-gradient(#6f8fa8 0%, #9fb5c4 50%, #d9c3ac 100%);
+    border-color: rgba(59, 35, 24, .25);
+}
+
+// ---------- Page Design : paysage à l'encre en 3D en fond de page (encre3D.js) ----------
+.encre3d {
+    position: fixed;
+    inset: 0;
+    z-index: 0; // derrière le contenu ; la texture de papier (body::before) passe par-dessus
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ds-scene {
+    position: relative;
+    z-index: 2;
+}
+
+.ds-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(24px, 8vh, 96px) clamp(20px, 7vw, 110px);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    column-gap: clamp(14px, 2vw, 28px);
+
+    &__sceau {
+        grid-row: span 2;
+        align-self: start;
+        width: 1.25em;
+        margin: .5rem 0 0;
+        padding: .3em .12em;
+        text-align: center;
+        line-height: 1.05;
+        word-break: break-all; // un caractère par ligne : le sceau est vertical
+        background: var(--cinabre);
+        color: $texte-clair;
+        font-family: $f-pinceau;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+
+    // halo de papier derrière le texte, pour qu'il reste lisible sur les montagnes
+    &__titre,
+    &__sous {
+        text-shadow: 0 0 14px var(--papier2), 0 0 28px var(--papier2);
+    }
+
+    &__titre {
+        margin: 0;
+        font: 700 clamp(3.2rem, 9vw, 6.5rem)/1 $f-titre;
+        letter-spacing: .02em;
+    }
+
+    &__sous {
+        max-width: 34ch;
+        margin: .6rem 0 0;
+        font-size: 1.05rem;
+    }
+}

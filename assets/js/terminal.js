@@ -1,7 +1,16 @@
 (() => {
+    // Racine du site, calculée depuis ce fichier : les liens marchent depuis l'accueil comme depuis /pages
+    const RACINE = new URL('../../', document.currentScript.src);
+    const chemin = p => new URL(p, RACINE).href;
+
+    // n = nom, git / site = liens, lines = texte du terminal
+    // img, desc, tags = utilisés par les fiches de la page Web/Data (webDev.js)
     const B1 = [
         {
             n: 'Site mariage',
+            img: chemin('assets/images/vignettes/Mariage.webp'),
+            desc: 'Styliser une page avec CSS.',
+            tags: ['HTML', 'CSS'],
             git: 'https://github.com/h-raph/Site-mariage',
             site: 'https://site-mariage-six.vercel.app/',
             lines: [
@@ -14,10 +23,13 @@
         },
         {
             n: 'Star Wars, la première trilogie',
+            img: chemin('assets/images/vignettes/Star-wars.webp'),
+            desc: 'Styliser une page avec CSS.',
+            tags: ['HTML', 'CSS'],
             git: 'https://github.com/h-raph/star-wars-trilogie',
             site: 'https://star-wars-trilogie.vercel.app/',
             lines: [
-                ['> ACCESS ARCHIVE: SITE MARIAGE', 'hl'],
+                ['> ACCESS ARCHIVE: STAR WARS', 'hl'],
                 '> Chargement du module...',
                 '  Type ........ Exercice',
                 '  Objectif .......... Styliser une page avec CSS',
@@ -26,10 +38,13 @@
         },
         {
             n: 'Collectif Rainbow Photo',
+            img: chemin('assets/images/vignettes/Rainbow.webp'),
+            desc: 'Styliser une page avec CSS.',
+            tags: ['HTML', 'CSS'],
             git: 'https://github.com/h-raph/Collectif-Rainbow-Photo',
             site: 'https://collectif-rainbow-photo.vercel.app/',
             lines: [
-                ['> ACCESS ARCHIVE: SITE MARIAGE', 'hl'],
+                ['> ACCESS ARCHIVE: RAINBOW PHOTO', 'hl'],
                 '> Chargement du module...',
                 '  Type ........ Exercice',
                 '  Objectif .......... Styliser une page avec CSS',
@@ -41,6 +56,9 @@
     const B2 = [
         {
             n: 'Resonance',
+            img: chemin('assets/images/vignettes/Resonance.webp'),
+            desc: 'Créer des pages avec les méthodes SMACSS et BEM.',
+            tags: ['SCSS', 'NPM', 'SMACSS', 'BEM'],
             git: 'https://github.com/h-raph/Resonance',
             site: 'https://gitflow-sigma.vercel.app/',
             lines: [
@@ -53,11 +71,14 @@
         },
         {
             n: 'Mediatheque',
+            img: chemin('assets/images/vignettes/Bibliotheque.webp'),
+            desc: 'Créer une page en Sass en suivant la méthode BEM.',
+            tags: ['SCSS', 'NPM', 'BEM'],
             git: 'https://github.com/h-raph/Mediatheque',
             site: 'https://mediatheque-tau.vercel.app/',
             lines: [
                 ['> ACCESS ARCHIVE: MEDIATHEQUE', 'hl'],
-                '> Chargement du modul...',
+                '> Chargement du module...',
                 '  Type ........ Exercice',
                 '  Objectif .......... Créer une page en SASS et utiliser la méthode BEM',
                 '  Notion ................ SCSS, NPX/NPM',
@@ -68,6 +89,8 @@
     const Perso = [
         {
             n: 'Mangathèque',
+            desc: 'Bibliothèque de mangas : les couvertures sont récupérées via l’API AniList.',
+            tags: ['HTML', 'CSS', 'JS', 'API'],
             git: 'https://github.com/h-raph/Librairy-mangatheque',
             site: 'https://mangatheque.alwaysdata.net/index.php',
             lines: [
@@ -80,7 +103,9 @@
         },
         {
             n: 'Mini-jeu hacking',
-            site: 'http://127.0.0.1:5501/pages/miniGame.html',
+            desc: 'Shoot’em up isométrique inspiré des phases de piratage de NieR:Automata.',
+            tags: ['JS', 'three.js'],
+            site: chemin('pages/miniGame.html'),
             lines: [
                 ['> ACCESS ARCHIVE: HACKING_GAME', 'hl'],
                 '> Initialisation du moteur...',
@@ -93,12 +118,18 @@
     ];
 
     const annees = [
-        { titre: '1ère année', projets: B1 },
-        { titre: '2ème année', projets: B2 },
-        { titre: 'Projet personnel', projets: Perso }
+        { code: 'b1', titre: '1ère année', projets: B1 },
+        { code: 'b2', titre: '2ème année', projets: B2 },
+        { code: 'perso', titre: 'Projet personnel', projets: Perso }
     ];
 
     const P = annees.flatMap(a => a.projets);
+
+    // Page sans terminal (l'accueil, où il y a maintenant le bureau) : on partage seulement les projets
+    if (!document.getElementById('term')) {
+        window.Archives = { annees, projets: P, ouvrir: () => { } };
+        return;
+    }
 
     const term = document.getElementById('term'), menu = document.getElementById('menu'), lk = document.getElementById('links');
     let run = 0, cur = -1, speed = 22, skip = false, out, busy = false;
@@ -134,6 +165,9 @@
         }
         if (id === run) { busy = false; showLinks(i); }
     }
+    // Accès aux données et au terminal pour les autres scripts (fiches de la page Web/Data)
+    window.Archives = { annees, projets: P, ouvrir: i => play(i) };
+
     function showLinks(i) {
         const p = P[i]; lk.innerHTML = ''; if (!p.git && !p.site) return;
         const mk = (t, h) => { const a = document.createElement('a'); a.textContent = t; a.href = h; a.target = '_blank'; a.rel = 'noopener'; lk.appendChild(a) };
@@ -252,4 +286,22 @@
     document.getElementById('replay').onclick = () => { if (cur >= 0) play(cur) };
 
     initTerm();
+
+    // Message d'accueil : tout de suite sur la page Web, à l'ouverture du rideau sur l'accueil
+    function accueil() {
+        q = q.then(() => print([
+            '[ OK ] connexion à l’archive établie',
+            'Choisis un projet dans le menu, ou tape help.'
+        ], 'dim'));
+    }
+    const rideau = document.querySelector('[data-rideau]');
+    if (!rideau || rideau.dataset.ouvert) accueil();
+    else rideau.addEventListener('rideau:ouvert', () => {
+        // passage de l'automne à l'univers NieR : un flash de glitch quand le rideau s'ouvre
+        if (window.NierGlitch) {
+            NierGlitch.flash();
+            NierGlitch.block(document.querySelector('.reveal .wrap'));
+        }
+        accueil();
+    }, { once: true });
 })();

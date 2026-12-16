@@ -25,58 +25,158 @@
     }
 }
 
+// ---------- En-tête de la page Web/Data, façon interface YoRHa ----------
+$wb-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+.wb-body>.wb-header {
+    position: sticky; // reste en haut quand on descend
+    top: 0;
+    z-index: 20;
+}
+
 .wb-header {
-    background-color: $color-background-secondary;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 10px clamp(16px, 4vw, 48px);
+    background: rgba(220, 216, 192, .92); // $color-background-secondary, un peu transparent
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid $color-dark-background;
+    transition: padding .25s ease, box-shadow .25s ease;
 
-    &__link {
-        transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    // une fois qu'on a défilé : plus fin, avec une ombre décalée (comme les fiches)
+    &.est-defile {
+        padding-block: 6px;
+        box-shadow: 0 4px 0 rgba(186, 181, 161, .6);
+    }
 
-        &:hover:not(:disabled) {
-            background-color: transparent;
-            color: $color-background-secondary;
-            box-shadow: 0.2em 0.2em 0.1em 0 $color-background-button;
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+        color: inherit;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: .25em;
+    }
 
-            &::before {
-                top: -0.2rem;
-                bottom: -0.2rem;
-                border-top: 0.1rem solid $color-dark-background;
-                border-bottom: 0.1rem solid $color-dark-background;
-            }
+    &__nom {
+        font-size: 1rem;
+        font-weight: 400;
+    }
 
-            &::after {
-                width: 100%;
-            }
-        }
+    &__unite {
+        font: 11px $wb-mono;
+        letter-spacing: .15em;
+        opacity: .6;
+    }
 
-        &::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            transition: all 0.2s ease;
-            z-index: 1;
-        }
+    &__nav {
+        display: flex;
+        gap: 4px;
+        margin-left: auto;
+        // annule les styles « nav » du menu du terminal (_projets.scss)
+        padding: 0;
+        border: 0 !important;
+    }
+
+    // lien : un fond sombre balaie de gauche à droite au survol (même effet qu'avant, en plus discret)
+    &__lien {
+        position: relative;
+        z-index: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 8px 12px;
+        color: inherit;
+        font-size: .85rem;
+        letter-spacing: .2em;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: color .2s ease;
 
         &::after {
-            content: '';
+            content: "";
             position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            background-color: $color-dark-background;
-            transition: width 0.45s ease-out;
+            inset: 0;
             z-index: -1;
+            background: $color-dark-background;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s ease-out;
         }
 
-        &:active:not(:disabled) {
-            color: $color-dark-background;
+        // petit carré devant le lien de la section où l'on est
+        &::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            margin-top: -3px;
+            background: currentColor;
+            opacity: 0;
+            transition: opacity .2s ease;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: $color-background-secondary;
 
             &::after {
-                background-color: $color-background-secondary;
+                transform: scaleX(1);
             }
+        }
+
+        &[aria-current="true"]::before {
+            opacity: 1;
+        }
+    }
+
+    &__num {
+        font: 10px $wb-mono;
+        opacity: .55;
+    }
+
+    // barre fine sous l'en-tête : avance avec la lecture de la page
+    &__progres {
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 2px;
+        background: $color-dark-background;
+        transform: scaleX(var(--lu, 0));
+        transform-origin: left;
+    }
+
+    // tablette / téléphone : le menu défile à l'horizontale sous le logo
+    @media (max-width: 860px) {
+        flex-wrap: wrap;
+        row-gap: 6px;
+
+        &__unite {
+            display: none;
+        }
+
+        &__nav {
+            width: 100%;
+            margin-left: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        &__lien {
+            padding: 6px 8px;
+            font-size: .78rem;
+            letter-spacing: .14em;
         }
     }
 }
@@ -124,14 +224,13 @@
     }
 }
 
-.ac-header {
-    background: $bg;
-    position: sticky;
-    z-index: 45;
-    border-bottom: 1px solid $bd;
-    box-shadow: 0 4px 14px rgba(80, 40, 15, .08);
+// .ac-header : voir _accueil.scss
 
-    &__link {
-        color: $ink;
+// les liens « Terminal » / « Archives » s'arrêtent sous l'en-tête collant, pas derrière
+.wb-body {
+
+    #terminal,
+    #archives {
+        scroll-margin-top: 90px;
     }
 }

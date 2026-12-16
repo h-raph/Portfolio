@@ -1,0 +1,490 @@
+@use '../abstracts/variables' as *;
+
+/* ================ ACCUEIL : le bureau derrière la porte ================
+ * Remplace le terminal qui était derrière le rideau / la porte (le terminal complet est sur la page Web/Data).
+ * Vu du dessus : un bureau en bois, un carnet ouvert (projets écrits par bureau.js),
+ * des post-its qui mènent aux pages, une tasse qui fume, un crayon et quelques feuilles.
+ */
+
+// ---------- le plateau du bureau ----------
+.reveal--bureau {
+    padding: 0;
+    color: $ink;
+    font: 400 1rem/1.5 $font-texte;
+    letter-spacing: normal;
+    // bois (veines + planches), lumière chaude de la lampe en haut à gauche, coins plus sombres
+    background:
+        radial-gradient(ellipse 70% 60% at 18% 10%, rgba(251, 227, 166, .45), transparent 70%),
+        radial-gradient(ellipse at center, transparent 55%, rgba(43, 23, 16, .45) 100%),
+        repeating-linear-gradient(180deg, rgba(255, 243, 223, .04) 0 2px, transparent 2px 9px),
+        repeating-linear-gradient(180deg, transparent 0 calc(25% - 2px), rgba(59, 35, 24, .35) calc(25% - 2px) 25%),
+        linear-gradient(100deg, #a8653c, #9a5530 40%, #a8653c 70%, #94502c);
+}
+
+.bureau {
+    --largeur-carnet: min(760px, 64vw);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) var(--largeur-carnet) minmax(150px, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 18px clamp(16px, 3vw, 40px);
+    min-height: 100%;
+    padding: clamp(70px, 10vh, 110px) clamp(16px, 3vw, 40px) clamp(24px, 5vh, 60px);
+    // apparaît en même temps que la porte s'ouvre (--p vient de rideauFeuille.js)
+    transform: scale(calc(.92 + var(--p) * .08));
+
+    @media (max-width: 860px) {
+        --largeur-carnet: 100%;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        padding-top: 84px;
+    }
+}
+
+// ---------- le carnet ouvert ----------
+.carnet {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 22px 1fr;
+    width: 100%;
+    transform: rotate(-1.5deg);
+    filter: drop-shadow(0 14px 18px rgba(43, 23, 16, .45));
+
+    @media (max-width: 860px) {
+        grid-column: 1;
+        grid-row: auto;
+        grid-template-columns: 1fr;
+        transform: none;
+    }
+
+    &__page {
+        // papier ligné, avec la marge rouge
+        --ligne: 2rem;
+        padding: 1.4rem 1.4rem 1.6rem 2.6rem;
+        min-height: min(500px, 66vh);
+        background:
+            linear-gradient(90deg, transparent 2rem, rgba(201, 80, 60, .45) 2rem calc(2rem + 1px), transparent calc(2rem + 1px)),
+            repeating-linear-gradient(180deg, transparent 0 calc(var(--ligne) - 1px), rgba(122, 86, 64, .22) calc(var(--ligne) - 1px) var(--ligne)),
+            #fbf3e4;
+        background-position: 0 1.4rem;
+
+        &--g {
+            border-radius: 10px 2px 2px 10px;
+            box-shadow: inset -18px 0 22px -18px rgba(59, 35, 24, .35); // pli du carnet
+        }
+
+        &--d {
+            border-radius: 2px 10px 10px 2px;
+            box-shadow: inset 18px 0 22px -18px rgba(59, 35, 24, .35);
+        }
+
+        @media (max-width: 860px) {
+            min-height: 0;
+            border-radius: 10px !important;
+            box-shadow: none !important;
+        }
+    }
+
+    // la spirale au milieu
+    &__spirale {
+        background:
+            radial-gradient(circle at 50% 50%, #3b2318 0 3px, transparent 3.5px) 0 0 / 22px 26px,
+            linear-gradient(90deg, #eadbc3, #fbf3e4 50%, #eadbc3);
+
+        @media (max-width: 860px) {
+            display: none;
+        }
+    }
+
+    &__titre {
+        margin: 0 0 .2rem !important;
+        font: 600 2.4rem/2rem $font-main !important;
+        color: $ink;
+        transform: rotate(-2deg);
+
+        // le titre a été souligné deux fois, à la va-vite
+        &::after {
+            content: "";
+            display: block;
+            width: 9.5rem;
+            height: .5rem;
+            margin-top: .1rem;
+            border-top: 2px solid $accent;
+            border-bottom: 2px solid $accent;
+            border-radius: 50%;
+            -webkit-mask: none;
+            mask: none;
+            background: none;
+            transform: rotate(-1deg);
+        }
+    }
+
+    &__annee {
+        margin: 1.95rem 0 0;
+        font: 600 1.6rem/2rem $font-main;
+        color: $accent;
+    }
+
+    &__liste {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            position: relative;
+            font: 600 1.45rem/2rem $font-main;
+            color: $ink;
+        }
+    }
+
+    &__gribouillis {
+        position: absolute;
+        left: -1.9rem;
+        top: .45rem;
+        width: 1.1rem;
+        height: 1.1rem;
+        fill: none;
+        stroke: #c9503c;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &__nom {
+        color: inherit;
+        text-decoration: none;
+        // surligné au feutre au survol
+        background: linear-gradient(rgba(242, 179, 107, .65), rgba(242, 179, 107, .65)) 0 85% / 0 .55em no-repeat;
+        transition: background-size .3s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-size: 100% .55em;
+        }
+    }
+
+    &__code {
+        font-size: 1.1rem;
+        color: $mute;
+    }
+
+    &__tags {
+        white-space: nowrap;
+        margin-left: .5rem;
+        font: 400 .8rem $font-texte;
+        color: $mute;
+    }
+
+    &__ps {
+        max-width: none !important;
+        margin: 2rem 0 0 !important;
+        font: 600 1.25rem/2rem $font-main;
+        color: $mute;
+        transform: rotate(-1deg);
+    }
+}
+
+// ---------- les post-its ----------
+.reveal .bureau__postits {
+    display: contents; // chaque post-it se place dans la grille du bureau
+    padding: 0;
+    border: 0;
+
+    @media (max-width: 860px) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+        padding: 6px 0 0;
+    }
+}
+
+.postit {
+    --fond: #f6d66b;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: .1rem;
+    width: 150px;
+    min-height: 120px;
+    padding: 1.3rem .9rem .9rem;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .25), transparent 40%), var(--fond);
+    color: $ink;
+    text-decoration: none;
+    box-shadow: 0 8px 12px rgba(43, 23, 16, .3);
+    transform: rotate(var(--r, 0deg));
+    transition: transform .25s ease, box-shadow .25s ease, opacity .4s ease;
+    transition-delay: 0s;
+
+    // le scotch
+    &::before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: 50%;
+        width: 62px;
+        height: 20px;
+        background: rgba(255, 243, 223, .6);
+        transform: translateX(-50%) rotate(-3deg);
+    }
+
+    // coin qui se décolle
+    &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 22px;
+        height: 22px;
+        background: linear-gradient(135deg, rgba(0, 0, 0, .12) 50%, rgba(255, 255, 255, .35) 50%);
+        transition: width .25s ease, height .25s ease;
+    }
+
+    strong {
+        font: 600 1.7rem/1 $font-main;
+    }
+
+    span {
+        font: 600 1.1rem/1.2 $font-main;
+        color: rgba(59, 35, 24, .75);
+    }
+
+    &:hover,
+    &:focus-visible {
+        transform: rotate(0deg) translateY(-6px) scale(1.06);
+        box-shadow: 0 16px 22px rgba(43, 23, 16, .35);
+
+        &::after {
+            width: 34px;
+            height: 34px;
+        }
+    }
+
+    &--jaune {
+        --fond: #f6d66b;
+        grid-area: 1 / 1;
+    }
+
+    &--rose {
+        --fond: #f2a6a0;
+        grid-area: 1 / 3;
+    }
+
+    &--vert {
+        --fond: #c3cf7a;
+        grid-area: 3 / 1;
+    }
+
+    &--bleu {
+        --fond: #a9c8c4;
+        grid-area: 3 / 3;
+    }
+
+    &--orange {
+        --fond: #f2b36b;
+        grid-area: 2 / 3;
+    }
+
+    @media (max-width: 860px) {
+        width: 138px;
+        min-height: 100px;
+    }
+}
+
+// les post-its se collent un par un quand la porte s'ouvre
+.ac-anime .rideau:not([data-ouvert]) .postit {
+    opacity: 0;
+    transform: translateY(-28px) rotate(calc(var(--r, 0deg) * 3)) scale(1.1);
+}
+
+.ac-anime .rideau[data-ouvert] .postit {
+    transition-delay: calc(var(--i, 0) * .12s), calc(var(--i, 0) * .12s), 0s, calc(var(--i, 0) * .12s);
+
+    &:hover,
+    &:focus-visible {
+        transition-delay: 0s;
+    }
+}
+
+// ---------- les objets du bureau ----------
+.tasse {
+    grid-area: 2 / 1;
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    // vue de dessus : bord de la tasse, thé, reflet
+    background:
+        radial-gradient(circle at 42% 40%, rgba(255, 243, 223, .5) 0 6%, transparent 7%),
+        radial-gradient(circle, #8a4a2a 0 52%, #6b3420 58%, #f7e8d6 60% 70%, #e9d4bb 71%);
+    box-shadow: 0 8px 14px rgba(43, 23, 16, .35), 0 0 0 10px rgba(59, 35, 24, .12); // + trace de tasse sur le bois
+
+    // l'anse
+    &::after {
+        content: "";
+        position: absolute;
+        right: -22px;
+        top: 34px;
+        width: 30px;
+        height: 26px;
+        border: 7px solid #f7e8d6;
+        border-left: 0;
+        border-radius: 0 14px 14px 0;
+    }
+
+    &__vapeur {
+        position: absolute;
+        left: 35%;
+        top: 30%;
+        width: 30%;
+        height: 30%;
+        border-radius: 50%;
+        background: rgba(255, 243, 223, .55);
+        filter: blur(8px);
+        animation: vapeur-dessus 3.6s ease-in-out infinite;
+
+        &:nth-child(2) {
+            animation-delay: -1.2s;
+        }
+
+        &:nth-child(3) {
+            animation-delay: -2.4s;
+        }
+    }
+
+    @media (max-width: 860px) {
+        display: none;
+    }
+}
+
+@keyframes vapeur-dessus {
+    0% {
+        transform: translate(0, 0) scale(.6);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: .9;
+    }
+
+    100% {
+        transform: translate(18px, -60px) scale(2.2);
+        opacity: 0;
+    }
+}
+
+.crayon {
+    position: absolute;
+    left: calc(50% + var(--largeur-carnet) * .18);
+    bottom: clamp(12px, 4vh, 40px);
+    width: 190px;
+    height: 12px;
+    border-radius: 2px 6px 6px 2px;
+    // mine, bois taillé, corps jaune, gomme
+    background: linear-gradient(90deg, #3b2318 0 8px, #e7c39c 8px 26px, #e6a23c 26px 86%, #b5573a 86% 90%, #f2a6a0 90%);
+    clip-path: polygon(0 50%, 26px 0, 100% 0, 100% 100%, 26px 100%);
+    box-shadow: 0 4px 4px rgba(43, 23, 16, .3);
+    transform: rotate(-24deg);
+
+    @media (max-width: 860px) {
+        display: none;
+    }
+}
+
+.bureau__feuille {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 34px;
+    height: 34px;
+    transform: rotate(var(--r));
+    filter: drop-shadow(0 3px 3px rgba(43, 23, 16, .35));
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tasse__vapeur {
+        animation: none;
+        opacity: .4;
+    }
+
+    .postit {
+        transition: none;
+    }
+}
+
+// ---------- téléphone : tout doit tenir dans un écran (la scène est figée pendant l'ouverture) ----------
+@media (max-width: 860px) {
+    .bureau {
+        align-content: center;
+        gap: 22px;
+        padding: 70px 14px 16px;
+    }
+
+    .carnet {
+        &__page {
+            --ligne: 1.6rem;
+            padding: .6rem .8rem .4rem 2.2rem;
+            background-position: 0 .6rem;
+            background-size: auto, auto, auto;
+        }
+
+        &__page--d {
+            margin-top: -2px;
+            padding-top: 0;
+        }
+
+        &__titre {
+            font-size: 1.9rem !important;
+            line-height: 1.6rem !important;
+        }
+
+        &__annee {
+            margin-top: .4rem;
+            font-size: 1.3rem;
+            line-height: 1.6rem;
+        }
+
+        &__liste li {
+            font-size: 1.2rem;
+            line-height: 1.6rem;
+        }
+
+        &__gribouillis {
+            left: -1.6rem;
+            top: .3rem;
+        }
+
+        &__tags,
+        &__ps {
+            display: none;
+        }
+
+        &__code {
+            font-size: .95rem;
+            white-space: nowrap;
+        }
+    }
+
+    .postit {
+        width: calc(33% - 12px);
+        min-height: 74px;
+        padding: .9rem .6rem .5rem;
+
+        strong {
+            font-size: 1.3rem;
+        }
+
+        span {
+            display: none;
+        }
+    }
+
+    .reveal .bureau__postits {
+        gap: 12px;
+    }
+}

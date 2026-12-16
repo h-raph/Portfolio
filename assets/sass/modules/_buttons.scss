@@ -80,7 +80,82 @@
 
 $papier-clair: map.get(map.get($themes, clair), papier);
 
-#btn-dessin a {
-    color: $papier-clair;
-    text-decoration: none;
+#btn-dessin {
+    position: fixed;
+    z-index: 60;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    right: calc(env(safe-area-inset-right, 0px) + 20px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    background: #b5402a;
+    box-shadow: var(--ac-sh);
+    transform: rotate(-4deg);
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    a {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        color: #fff3df;
+        text-decoration: none;
+        font: 2rem/1 'Ma Shan Zheng', serif;
+    }
+
+    &:hover {
+        transform: rotate(0) scale(1.08);
+        box-shadow: 0 12px 28px rgba(80, 40, 15, .28);
+    }
+}
+
+// --- Le chat qui vit : queue et clignement des yeux ---
+.tail {
+    transform-origin: 80px 80px;
+    animation: wag 1.8s ease-in-out infinite;
+}
+
+.eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 6s infinite;
+}
+
+
+@keyframes wag {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    50% {
+        transform: rotate(16deg);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    93%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    96% {
+        transform: scaleY(.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ac-body .tail,
+    .ac-body .eye,
+    .ac-body #btn-dessin {
+        animation: none;
+        transition: none;
+    }
 }

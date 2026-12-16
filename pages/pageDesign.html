@@ -14,6 +14,11 @@
 
     <link rel="stylesheet" href="../assets/css/mainStyle.css">
     <script src="../assets/js/pageDesign.js" defer></script>
+    <!-- three.js (même version que le mini-jeu) + paysage à l'encre en 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="../assets/js/encre3D.js" defer></script>
+    <!-- le kitsune du portfolio, ici peint à l'encre -->
+    <script src="../assets/js/kitsune.js" defer></script>
 </head>
 
 <body class="ds-body">
@@ -32,6 +37,17 @@
         </nav>
     </header> -->
 
+    <!-- Intro de la page (texte provisoire, à remplacer par le tien) -->
+    <main class="ds-scene">
+        <section class="ds-hero">
+            <p class="ds-hero__sceau" aria-hidden="true">設計</p>
+            <h1 class="ds-hero__titre">Design</h1>
+            <p class="ds-hero__sous">Encre, papier et un peu de 3D. Clique pour déposer une goutte d’encre,
+                ou trace un geste avec le pinceau 筆.</p>
+            <div class="kitsune kitsune--encre ds-hero__kitsune" data-kitsune="assis"></div>
+        </section>
+    </main>
+
     <button id="btn-dessin" type="button" aria-pressed="false" aria-label="Dessiner un geste"
         title="Dessiner un geste"><span aria-hidden="true">筆</span></button>
     <div id="aide-dessin" role="status" hidden>
@@ -42,13 +58,10 @@
                     <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"
                         stroke-linecap="round" stroke-dasharray="240 12" transform="rotate(-90 50 50)" />
                 </svg><span>Goutte d’encre</span></li>
-            <li><svg class="modele" viewBox="0 0 100 100" aria-hidden="true">
-                    <path d="M10 46 L50 10 L90 46 M22 42 V90 H78 V42" fill="none" stroke="currentColor" stroke-width="6"
-                        stroke-linecap="round" stroke-linejoin="round" />
-                </svg><span>Accueil</span></li>
-            <li><span class="modele modele--code" aria-hidden="true">&gt;_</span><span>Page dev</span></li>
+            <li><span class="modele" aria-hidden="true">门</span><span>Accueil</span></li>
+            <li><span class="modele" aria-hidden="true">网</span><span>Page Web</span></li>
         </ul>
-        <p>Trace l’un de ces gestes, en un seul trait pour le cercle. Échap pour quitter.</p>
+        <p>Trace l’un de ces gestes ou écris le caractère, en un seul trait pour le cercle. Échap pour quitter.</p>
     </div>
     <div id="msg-geste" role="status" hidden></div>
 </body>
