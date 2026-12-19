@@ -90,6 +90,7 @@
     const Perso = [
         {
             n: 'Mangathèque',
+            img: chemin('assets/images/pleine-page/Mangatheque.webp'),
             desc: 'Bibliothèque de mangas : les couvertures sont récupérées via l’API AniList.',
             tags: ['HTML', 'CSS', 'JS', 'API'],
             git: 'https://github.com/h-raph/Librairy-mangatheque',
