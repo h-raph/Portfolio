@@ -77,6 +77,8 @@ $nuit: (
     pied-bas: #090e1d,
     playlist1: #1c2747,
     playlist2: #0d1428,
+    halo-diorama: rgba(150, 175, 235, .38), // clair de lune derrière le diorama flottant
+    ombre-diorama: rgba(3, 6, 15, .6),
 );
 $clair: (
     bg: #ecd5bd,
@@ -103,6 +105,8 @@ $clair: (
     pied-bas: #4a1d10,
     playlist1: #4a2516,
     playlist2: #2b1710,
+    halo-diorama: rgba(255, 214, 150, .55), // soleil d'hiver derrière le diorama flottant
+    ombre-diorama: rgba(80, 40, 15, .35),
 );
 
 @mixin palette($p) {

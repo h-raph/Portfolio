@@ -5,10 +5,11 @@
 
     // n = nom, git / site = liens, lines = texte du terminal
     // img, desc, tags = utilisés par les fiches de la page Web/Data (webDev.js)
+    // img : capture pleine page (assets/images/pleine-page, 960 px de large) qui défile au survol (defilement.js)
     const B1 = [
         {
             n: 'Site mariage',
-            img: chemin('assets/images/vignettes/Mariage.webp'),
+            img: chemin('assets/images/pleine-page/Mariage.webp'),
             desc: 'Styliser une page avec CSS.',
             tags: ['HTML', 'CSS'],
             git: 'https://github.com/h-raph/Site-mariage',
@@ -23,7 +24,7 @@
         },
         {
             n: 'Star Wars, la première trilogie',
-            img: chemin('assets/images/vignettes/Star-wars.webp'),
+            img: chemin('assets/images/pleine-page/Star-wars.webp'),
             desc: 'Styliser une page avec CSS.',
             tags: ['HTML', 'CSS'],
             git: 'https://github.com/h-raph/star-wars-trilogie',
@@ -38,7 +39,7 @@
         },
         {
             n: 'Collectif Rainbow Photo',
-            img: chemin('assets/images/vignettes/Rainbow.webp'),
+            img: chemin('assets/images/pleine-page/Rainbow.webp'),
             desc: 'Styliser une page avec CSS.',
             tags: ['HTML', 'CSS'],
             git: 'https://github.com/h-raph/Collectif-Rainbow-Photo',
@@ -56,7 +57,7 @@
     const B2 = [
         {
             n: 'Resonance',
-            img: chemin('assets/images/vignettes/Resonance.webp'),
+            img: chemin('assets/images/pleine-page/Resonance.webp'),
             desc: 'Créer des pages avec les méthodes SMACSS et BEM.',
             tags: ['SCSS', 'NPM', 'SMACSS', 'BEM'],
             git: 'https://github.com/h-raph/Resonance',
@@ -71,7 +72,7 @@
         },
         {
             n: 'Mediatheque',
-            img: chemin('assets/images/vignettes/Bibliotheque.webp'),
+            img: chemin('assets/images/pleine-page/Mediatheque.webp'),
             desc: 'Créer une page en Sass en suivant la méthode BEM.',
             tags: ['SCSS', 'NPM', 'BEM'],
             git: 'https://github.com/h-raph/Mediatheque',

@@ -203,13 +203,16 @@
     }, undefined, () => { /* modèle introuvable : on garde le dessin SVG */ });
 
     // ---------- taille ----------
+    const MARGE = 1.22;
     function redimensionner() {
-        const l = figure.clientWidth, h = figure.clientHeight;
+        // le canvas déborde de la figure (diorama « flottant », _scene3d.scss) : on prend sa taille à lui
+        const l = canvas.clientWidth || figure.clientWidth, h = canvas.clientHeight || figure.clientHeight;
         if (!l || !h) return;
         renderer.setSize(l, h, false);
         const ratio = l / h;
         // le diorama (environ 6,4 × 6 unités vu en 3/4) doit tenir dans le cadre
-        const demiL = Math.max(3.45, 3.25 * ratio);
+        // × MARGE : le canvas est 16 % plus grand que la figure, on recule d'autant (+ un peu d'air autour)
+        const demiL = Math.max(3.45, 3.25 * ratio) * MARGE;
         const demiH = demiL / ratio;
         camera.left = -demiL; camera.right = demiL;
         camera.top = demiH; camera.bottom = -demiH;

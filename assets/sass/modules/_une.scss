@@ -1,0 +1,119 @@
+@use '../abstracts/variables' as *;
+
+/* ================ PROJETS À LA UNE (accueil) ================
+ * Trois photos polaroïd scotchées, légèrement de travers (--r),
+ * qui se redressent et se soulèvent au survol. Liens vers les sites en ligne.
+ */
+.une {
+    padding-block: clamp(64px, 12vh, 130px) clamp(40px, 8vh, 90px);
+    text-align: center;
+
+    .ac-sur {
+        display: inline-block;
+    }
+
+    &__liste {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(20px, 4vw, 48px);
+        margin: clamp(28px, 5vh, 48px) 0 0;
+        padding: 0;
+        list-style: none;
+
+        @media (max-width: 860px) {
+            grid-template-columns: minmax(0, 420px);
+            justify-content: center;
+            row-gap: 40px;
+        }
+    }
+
+    &__suite {
+        max-width: none !important;
+        margin-top: clamp(28px, 5vh, 48px) !important;
+    }
+}
+
+.polaroid {
+    position: relative;
+    display: block;
+    padding: 12px 12px 16px;
+    border-radius: 3px;
+    background: #f7efe2; // papier photo : reste clair dans les deux thèmes
+    color: #3b2318;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 14px 30px rgba(3, 6, 15, .4);
+    rotate: var(--r, 0deg);
+    transition: rotate .45s cubic-bezier(.3, 1.5, .5, 1), translate .3s ease, box-shadow .3s ease;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 2px;
+        filter: sepia(.18) saturate(.95);
+        // capture pleine page : au survol elle défile jusqu'en bas (durée --defile, defilement.js),
+        // et remonte plus vite quand la souris s'en va
+        transition: filter .4s ease, object-position .9s ease;
+    }
+
+    &__scotch {
+        position: absolute;
+        z-index: 1;
+        top: -12px;
+        left: 50%;
+        width: 86px;
+        height: 24px;
+        translate: -50% 0;
+        rotate: -4deg;
+        background: rgba(251, 227, 166, .55);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+        // bords déchirés
+        clip-path: polygon(3% 0, 97% 4%, 100% 30%, 96% 55%, 100% 80%, 97% 100%, 2% 96%, 0 70%, 4% 45%, 0 18%);
+    }
+
+    &__legende {
+        display: flex;
+        flex-direction: column;
+        gap: .15rem;
+        padding: .8rem .2rem 0;
+
+        strong {
+            font: 600 1.7rem/1 $font-main;
+        }
+
+        small {
+            color: #7a5640;
+            font-size: .9rem;
+            line-height: 1.4;
+        }
+    }
+
+    &__tags {
+        margin-top: .3rem;
+        color: #b5573a;
+        font: 800 .72rem/1 $font-texte;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    &:hover,
+    &:focus-visible {
+        rotate: 0deg;
+        translate: 0 -8px;
+        box-shadow: 0 22px 40px rgba(3, 6, 15, .45);
+
+        img {
+            filter: none;
+            object-position: bottom;
+            transition: filter .4s ease, object-position var(--defile, 4s) cubic-bezier(.45, 0, .55, 1) .25s;
+        }
+    }
+}
+
+:root[data-theme="clair"] .polaroid {
+    box-shadow: 0 14px 30px rgba(80, 40, 15, .2);
+}

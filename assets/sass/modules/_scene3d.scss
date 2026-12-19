@@ -26,33 +26,116 @@
 }
 
 // ---------- Accueil : le diorama 3D de ma chambre remplace le dessin de la fenêtre (diorama3D.js) ----------
+// Déc. 18 : le diorama « flotte » : plus de cadre ni de fond, juste un halo de lune derrière,
+// une ombre au sol qui respire, et une légère inclinaison qui suit la souris (--mx / --my, accueil.js).
+// Ancienne version (carte avec fond) : _sauvegarde-avant-hero/
 .fenetre--3d {
-    // fond doux derrière la maquette (plus de rayures de papier peint)
-    background:
-        radial-gradient(circle at 60% 35%, rgba(251, 227, 166, .55), transparent 60%),
-        linear-gradient(var(--ac-papier1), var(--ac-papier2));
+    overflow: visible;
+    border-color: transparent;
+    box-shadow: none;
+    background: none;
 
     >svg {
         display: none;
     }
 
+    // halo de lune (soleil en thème clair) derrière la maquette
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        inset: -4% -10% 6%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 45%, var(--ac-halo-diorama), transparent 62%);
+        filter: blur(6px);
+        pointer-events: none;
+    }
+
+    // ombre posée au sol, sous le socle
+    &::after {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        left: 16%;
+        right: 16%;
+        bottom: 1%;
+        height: 9%;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, var(--ac-ombre-diorama), transparent);
+        pointer-events: none;
+    }
+
+    // le canvas déborde un peu de la figure : les sapins enneigés ne sont plus coupés
     .salon3d {
         position: absolute;
-        inset: 0;
+        z-index: 1;
+        inset: -8%;
         display: block;
-        width: 100%;
-        height: 100%;
+        width: 116%;
+        height: 116%;
+        transform:
+            perspective(1100px)
+            rotateY(calc(var(--mx, 0) * 6deg))
+            rotateX(calc(var(--my, 0) * -4deg));
+        transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+
+        // téléphone : la figure prend déjà toute la largeur, le canvas ne déborde plus
+        @media (max-width: 860px) {
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
     }
 }
 
-// thème clair : un ciel d'hiver bleu-gris derrière le diorama (version claire du .blend).
-// Le bleu froid fait ressortir les murs beiges et le socle marron, au lieu de beige sur beige.
-:root[data-theme="clair"] .fenetre--3d {
-    background:
-        radial-gradient(circle at 78% 14%, rgba(255, 226, 170, .85), rgba(255, 226, 170, 0) 30%), // soleil bas
-        radial-gradient(ellipse 70% 22% at 50% 92%, rgba(59, 35, 24, .28), transparent 70%),     // ombre sous le socle
-        linear-gradient(#6f8fa8 0%, #9fb5c4 50%, #d9c3ac 100%);
-    border-color: rgba(59, 35, 24, .25);
+@media (prefers-reduced-motion: no-preference) {
+    .fenetre--3d {
+        .salon3d {
+            animation: diorama-flotte 6s ease-in-out infinite alternate;
+        }
+
+        &::after {
+            animation: diorama-ombre 6s ease-in-out infinite alternate;
+        }
+
+        &::before {
+            animation: diorama-halo 9s ease-in-out infinite alternate;
+        }
+    }
+}
+
+@keyframes diorama-flotte {
+    from {
+        translate: 0 4px;
+    }
+
+    to {
+        translate: 0 -12px;
+    }
+}
+
+@keyframes diorama-ombre {
+    from {
+        scale: 1;
+        opacity: 1;
+    }
+
+    to {
+        scale: .82;
+        opacity: .6;
+    }
+}
+
+@keyframes diorama-halo {
+    from {
+        opacity: .75;
+        scale: .96;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1.04;
+    }
 }
 
 // ---------- Page Design : paysage à l'encre en 3D en fond de page (encre3D.js) ----------

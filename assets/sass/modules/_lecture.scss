@@ -1,0 +1,61 @@
+@use '../abstracts/variables' as *;
+
+/* ================ BARRE DE LECTURE (accueil, lecture.js) ================
+ * Une fine barre en bas de l'écran (--lecture = 0 → 1) ; le mini kitsune galope dessus
+ * pendant qu'on défile, se retourne quand on remonte, et s'assoit quand on s'arrête.
+ */
+$lecture-kitsune: 54px;
+
+.lecture {
+    --lecture: 0;
+    position: fixed;
+    z-index: 30; // sous le grain (35) et le bouton 筆
+    left: 0;
+    right: 96px; // s'arrête avant le bouton 筆 en bas à droite
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(168, 178, 200, .18);
+    pointer-events: none;
+    transition: opacity .5s ease;
+
+    &__barre {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #b5573a, $accent, #f6d29a);
+        transform-origin: left;
+        scale: var(--lecture) 1;
+    }
+
+    &__kitsune {
+        position: absolute;
+        bottom: 2px;
+        left: calc((100% - #{$lecture-kitsune}) * var(--lecture));
+        width: $lecture-kitsune;
+        --kit-ombre: drop-shadow(0 2px 3px rgba(0, 0, 0, .35));
+        cursor: default;
+
+        .renard {
+            transition: scale .2s ease;
+        }
+    }
+
+    // on remonte : il fait demi-tour
+    &--remonte .lecture__kitsune .renard {
+        scale: -1 1;
+    }
+
+    @media (max-width: 640px) {
+        right: 84px;
+
+        &__kitsune {
+            width: 44px;
+            left: calc((100% - 44px) * var(--lecture));
+        }
+    }
+}
+
+// pendant l'écran de chargement : rien
+.is-loading .lecture {
+    opacity: 0;
+}

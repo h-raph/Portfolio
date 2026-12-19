@@ -291,7 +291,9 @@ $mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
         img {
             filter: none;
-            transform: scale(1.04);
+            // capture pleine page : elle défile jusqu'en bas (durée --defile, defilement.js)
+            object-position: bottom;
+            transition: filter .5s ease, object-position var(--defile, 4s) cubic-bezier(.45, 0, .55, 1) .25s;
         }
     }
 
@@ -330,7 +332,7 @@ $mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
             object-position: top;
             // capture « archivée » : sépia et grise, elle reprend ses couleurs au survol
             filter: grayscale(1) sepia(.35) contrast(.95) brightness(.95);
-            transition: filter .5s ease, transform .6s ease;
+            transition: filter .5s ease, object-position .9s ease;
         }
 
         // lignes de balayage + une barre qui descend en boucle

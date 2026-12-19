@@ -20,6 +20,15 @@
 <stop offset="0" style="stop-color:var(--kit-l1)" />
 <stop offset="1" style="stop-color:var(--kit-l2)" />
 </linearGradient>
+<linearGradient id="kit-patte-${n}" gradientUnits="userSpaceOnUse" x1="0" y1="29" x2="0" y2="55">
+<stop offset="0" style="stop-color:var(--kit-f1)" />
+<stop offset=".5" style="stop-color:var(--kit-f2)" />
+<stop offset="1" style="stop-color:var(--kit-f3)" />
+</linearGradient>
+<linearGradient id="kit-patte-loin-${n}" gradientUnits="userSpaceOnUse" x1="0" y1="29" x2="0" y2="55">
+<stop offset="0" style="stop-color:var(--kit-l1)" />
+<stop offset="1" style="stop-color:var(--kit-l2)" />
+</linearGradient>
 <linearGradient id="kit-queue-${n}" x1="1" y1="1" x2="0" y2="0">
 <stop offset="0" style="stop-color:var(--kit-f2)" />
 <stop offset=".6" style="stop-color:var(--kit-f1)" />
@@ -35,23 +44,27 @@
 </g>
 <g class="renard__corps">
 <g class="renard__patte renard__patte--ar renard__patte--loin">
-<path d="M27 30C26 36 30 41 34 43.4L37.6 42C39 37 39 33 37 29Z" fill="url(#kit-fourrure-loin-${n})" />
+<path d="M27 30C26 36 30 41 34 43.4L37.6 42C39 37 39 33 37 29C36 28 28 28.4 27 30Z" fill="url(#kit-patte-loin-${n})" />
 <g class="renard__bas">
-<path d="M35 41C37 40.8 38.6 41.8 38.2 43.2L32.8 49.4C32 49.9 30.6 49.5 30.5 48.5Z" fill="url(#kit-fourrure-loin-${n})" style="stroke:var(--kit-contour-loin)" stroke-width=".3" />
+<circle cx="36.6" cy="41.8" r="1.75" fill="url(#kit-patte-loin-${n})" />
+<path d="M35 41C37 40.8 38.6 41.8 38.2 43.2L32.8 49.4C32 49.9 30.6 49.5 30.5 48.5Z" fill="url(#kit-patte-loin-${n})" />
 <path d="M30.6 48.4 29.4 49.6 30.9 49.4Z" style="fill:var(--kit-l1)" />
 <g class="renard__pied">
-<path d="M30.6 48.3C31.6 47.7 32.8 48.1 33 48.9L34.1 53.6 32.1 53.9Z" fill="url(#kit-fourrure-loin-${n})" style="stroke:var(--kit-contour-loin)" stroke-width=".3" />
+<circle cx="31.6" cy="48.6" r="0.95" fill="url(#kit-patte-loin-${n})" />
+<path d="M30.6 48.3C31.6 47.7 32.8 48.1 33 48.9L34.1 53.6 32.1 53.9Z" fill="url(#kit-patte-loin-${n})" />
 <path d="M31.8 53.2C33.2 52.5 35.8 52.7 37 53.7 37.3 54.5 36.7 55.1 35.8 55.1H32.4C31.6 55.1 31.3 54 31.8 53.2Z" style="fill:var(--kit-rouge-loin)" />
 <path d="M34 54V55M35.6 53.9V55" style="stroke:var(--kit-nez)" stroke-width=".3" stroke-linecap="round" opacity=".45" />
 </g>
 </g>
 </g>
 <g class="renard__patte renard__patte--av renard__patte--loin">
-<path d="M56 29C55 34 56 38 57 41H60.4C61.4 37 62 33 61.6 29Z" fill="url(#kit-fourrure-loin-${n})" />
+<path d="M56 29C55 34 56 38 57 41H60.4C61.4 37 62 33 61.6 29C61 26 56.6 26 56 29Z" fill="url(#kit-patte-loin-${n})" />
 <g class="renard__bas">
-<path d="M57.3 40.4C58.7 39.8 60.4 40 60.6 41L60 50.2C59.6 50.8 58.4 50.8 58.2 50.2Z" fill="url(#kit-fourrure-loin-${n})" style="stroke:var(--kit-contour-loin)" stroke-width=".3" />
+<circle cx="58.8" cy="40.6" r="1.6" fill="url(#kit-patte-loin-${n})" />
+<path d="M57.3 40.4C58.7 39.8 60.4 40 60.6 41L60 50.2C59.6 50.8 58.4 50.8 58.2 50.2Z" fill="url(#kit-patte-loin-${n})" />
 <g class="renard__pied">
-<path d="M58.2 49.9C58.8 49.5 59.8 49.5 60.1 50.1L60.9 53.6 58.9 53.8Z" fill="url(#kit-fourrure-loin-${n})" style="stroke:var(--kit-contour-loin)" stroke-width=".3" />
+<circle cx="59" cy="50" r="0.8" fill="url(#kit-patte-loin-${n})" />
+<path d="M58.2 49.9C58.8 49.5 59.8 49.5 60.1 50.1L60.9 53.6 58.9 53.8Z" fill="url(#kit-patte-loin-${n})" />
 <path d="M58.5 53.2C59.9 52.5 62.5 52.7 63.7 53.7 64 54.5 63.4 55.1 62.5 55.1H59.1C58.3 55.1 58 54 58.5 53.2Z" style="fill:var(--kit-rouge-loin)" />
 <path d="M60.8 54V55M62.3 53.9V55" style="stroke:var(--kit-nez)" stroke-width=".3" stroke-linecap="round" opacity=".45" />
 </g>
@@ -106,26 +119,30 @@
 </g>
 </g>
 <g class="renard__patte renard__patte--ar">
-<path d="M24 30C23 36 27 41 31 43.4L34.6 42C36 37 36 33 34 29Z" fill="url(#kit-fourrure-${n})" />
+<path d="M24 30C23 36 27 41 31 43.4L34.6 42C36 37 36 33 34 29C33 28 25 28.4 24 30Z" fill="url(#kit-patte-${n})" />
 <path d="M25.4 33C26.4 37 28.6 40 31.6 41.8" fill="none" style="stroke:var(--kit-poil)" stroke-width=".55" stroke-linecap="round" />
 <path d="M33.2 30.4C34.6 33.6 34.6 37.6 33.6 41.4" fill="none" style="stroke:var(--kit-f3)" stroke-width=".9" stroke-linecap="round" opacity=".7" />
 <g class="renard__bas">
-<path d="M32 41C34 40.8 35.6 41.8 35.2 43.2L29.8 49.4C29 49.9 27.6 49.5 27.5 48.5Z" fill="url(#kit-fourrure-${n})" style="stroke:var(--kit-contour)" stroke-width=".3" />
+<circle cx="33.6" cy="41.8" r="1.75" fill="url(#kit-patte-${n})" />
+<path d="M32 41C34 40.8 35.6 41.8 35.2 43.2L29.8 49.4C29 49.9 27.6 49.5 27.5 48.5Z" fill="url(#kit-patte-${n})" />
 <path d="M27.6 48.4 26.4 49.6 27.9 49.4Z" style="fill:var(--kit-f2)" />
 <g class="renard__pied">
-<path d="M27.6 48.3C28.6 47.7 29.8 48.1 30 48.9L31.1 53.6 29.1 53.9Z" fill="url(#kit-fourrure-${n})" style="stroke:var(--kit-contour)" stroke-width=".3" />
+<circle cx="28.6" cy="48.6" r="0.95" fill="url(#kit-patte-${n})" />
+<path d="M27.6 48.3C28.6 47.7 29.8 48.1 30 48.9L31.1 53.6 29.1 53.9Z" fill="url(#kit-patte-${n})" />
 <path d="M28.8 53.2C30.2 52.5 32.8 52.7 34 53.7 34.3 54.5 33.7 55.1 32.8 55.1H29.4C28.6 55.1 28.3 54 28.8 53.2Z" style="fill:var(--kit-rouge)" />
 <path d="M31 54V55M32.6 53.9V55" style="stroke:var(--kit-nez)" stroke-width=".3" stroke-linecap="round" opacity=".45" />
 </g>
 </g>
 </g>
 <g class="renard__patte renard__patte--av">
-<path d="M53 29C52 34 53 38 54 41H57.4C58.4 37 59 33 58.6 29Z" fill="url(#kit-fourrure-${n})" />
+<path d="M53 29C52 34 53 38 54 41H57.4C58.4 37 59 33 58.6 29C58 26 53.6 26 53 29Z" fill="url(#kit-patte-${n})" />
 <path d="M53.6 39.2 51.8 41.8 53.6 41 53.2 42.6 55 41.2Z" style="fill:var(--kit-f2)" />
 <g class="renard__bas">
-<path d="M54.3 40.4C55.7 39.8 57.4 40 57.6 41L57 50.2C56.6 50.8 55.4 50.8 55.2 50.2Z" fill="url(#kit-fourrure-${n})" style="stroke:var(--kit-contour)" stroke-width=".3" />
+<circle cx="55.8" cy="40.6" r="1.6" fill="url(#kit-patte-${n})" />
+<path d="M54.3 40.4C55.7 39.8 57.4 40 57.6 41L57 50.2C56.6 50.8 55.4 50.8 55.2 50.2Z" fill="url(#kit-patte-${n})" />
 <g class="renard__pied">
-<path d="M55.2 49.9C55.8 49.5 56.8 49.5 57.1 50.1L57.9 53.6 55.9 53.8Z" fill="url(#kit-fourrure-${n})" style="stroke:var(--kit-contour)" stroke-width=".3" />
+<circle cx="56" cy="50" r="0.8" fill="url(#kit-patte-${n})" />
+<path d="M55.2 49.9C55.8 49.5 56.8 49.5 57.1 50.1L57.9 53.6 55.9 53.8Z" fill="url(#kit-patte-${n})" />
 <path d="M55.5 53.2C56.9 52.5 59.5 52.7 60.7 53.7 61 54.5 60.4 55.1 59.5 55.1H56.1C55.3 55.1 55 54 55.5 53.2Z" style="fill:var(--kit-rouge)" />
 <path d="M57.8 54V55M59.3 53.9V55" style="stroke:var(--kit-nez)" stroke-width=".3" stroke-linecap="round" opacity=".45" />
 </g>
@@ -144,9 +161,11 @@
     function poser(hote) {
         const n = ++compteur;
         hote.innerHTML = dessin(n);
-        const pose = hote.dataset.kitsune === 'couche' ? 'couche' : 'assis';
+        // « court » : il galope (barre de lecture, lecture.js) ; sinon assis ou couché
+        const pose = ['couche', 'court'].includes(hote.dataset.kitsune) ? hote.dataset.kitsune : 'assis';
         hote.classList.add('kitsune--' + pose);
         hote.setAttribute('aria-hidden', 'true');
+        if (pose === 'court') return; // celui-là ne se clique pas : lecture.js le fait courir ou s'asseoir
 
         // au clic : il se lève ou se recouche
         hote.addEventListener('click', () => {

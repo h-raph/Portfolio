@@ -34,6 +34,8 @@
     <!-- le kitsune, posé à d'autres endroits de la page (pied de page, playlist) -->
     <script src="./assets/js/kitsune.js" defer></script>
     <script src="./assets/js/accueil.js" defer></script>
+    <script src="./assets/js/lecture.js" defer></script>
+    <script src="./assets/js/defilement.js" defer></script>
     <!-- ma chambre en diorama 3D (modèle Blender en glTF) à la place du dessin de la fenêtre -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
     <script src="./assets/js/diorama3D.js" defer></script>
@@ -106,6 +108,16 @@
                                 <stop offset="0" stop-color="#d9d1c4" />
                                 <stop offset="1" stop-color="#a99f92" />
                             </linearGradient>
+                            <!-- pattes : un seul dégradé continu de la hanche au pied, pour que les articulations ne se voient pas -->
+                            <linearGradient id="kit-patte" gradientUnits="userSpaceOnUse" x1="0" y1="29" x2="0" y2="55">
+                                <stop offset="0" stop-color="#fdfaf3" />
+                                <stop offset=".5" stop-color="#efe8dc" />
+                                <stop offset="1" stop-color="#cfc5b6" />
+                            </linearGradient>
+                            <linearGradient id="kit-patte-loin" gradientUnits="userSpaceOnUse" x1="0" y1="29" x2="0" y2="55">
+                                <stop offset="0" stop-color="#d9d1c4" />
+                                <stop offset="1" stop-color="#a99f92" />
+                            </linearGradient>
                             <!-- les queues pâlissent vers la pointe, qui s'embrase en rouge -->
                             <linearGradient id="kit-queue" x1="1" y1="1" x2="0" y2="0">
                                 <stop offset="0" stop-color="#efe8dc" />
@@ -127,13 +139,15 @@
                             <!-- pattes du côté éloigné, plus sombres, derrière le corps -->
                             <g class="renard__patte renard__patte--ar renard__patte--loin">
                                 <!-- cuisse musclée -->
-                                <path d="M27 30C26 36 30 41 34 43.4L37.6 42C39 37 39 33 37 29Z" fill="url(#kit-fourrure-loin)" />
+                                <path d="M27 30C26 36 30 41 34 43.4L37.6 42C39 37 39 33 37 29C36 28 28 28.4 27 30Z" fill="url(#kit-patte-loin)" />
                                 <g class="renard__bas">
                                     <!-- jambe effilée jusqu'au jarret, petite touffe à la pointe du jarret -->
-                                    <path d="M35 41C37 40.8 38.6 41.8 38.2 43.2L32.8 49.4C32 49.9 30.6 49.5 30.5 48.5Z" fill="url(#kit-fourrure-loin)" stroke="#958b7f" stroke-width=".3" />
+                                    <circle cx="36.6" cy="41.8" r="1.75" fill="url(#kit-patte-loin)" />
+                                    <path d="M35 41C37 40.8 38.6 41.8 38.2 43.2L32.8 49.4C32 49.9 30.6 49.5 30.5 48.5Z" fill="url(#kit-patte-loin)" />
                                     <path d="M30.6 48.4 29.4 49.6 30.9 49.4Z" fill="#d9d1c4" />
                                     <g class="renard__pied">
-                                        <path d="M30.6 48.3C31.6 47.7 32.8 48.1 33 48.9L34.1 53.6 32.1 53.9Z" fill="url(#kit-fourrure-loin)" stroke="#958b7f" stroke-width=".3" />
+                                        <circle cx="31.6" cy="48.6" r="0.95" fill="url(#kit-patte-loin)" />
+                                        <path d="M30.6 48.3C31.6 47.7 32.8 48.1 33 48.9L34.1 53.6 32.1 53.9Z" fill="url(#kit-patte-loin)" />
                                         <!-- coussinet avec doigts -->
                                         <path d="M31.8 53.2C33.2 52.5 35.8 52.7 37 53.7 37.3 54.5 36.7 55.1 35.8 55.1H32.4C31.6 55.1 31.3 54 31.8 53.2Z" fill="#8e2a22" />
                                         <path d="M34 54V55M35.6 53.9V55" stroke="#2a1c17" stroke-width=".3" stroke-linecap="round" opacity=".45" />
@@ -141,12 +155,14 @@
                                 </g>
                             </g>
                             <g class="renard__patte renard__patte--av renard__patte--loin">
-                                <path d="M56 29C55 34 56 38 57 41H60.4C61.4 37 62 33 61.6 29Z" fill="url(#kit-fourrure-loin)" />
+                                <path d="M56 29C55 34 56 38 57 41H60.4C61.4 37 62 33 61.6 29C61 26 56.6 26 56 29Z" fill="url(#kit-patte-loin)" />
                                 <g class="renard__bas">
                                     <!-- avant-bras effilé jusqu'au poignet -->
-                                    <path d="M57.3 40.4C58.7 39.8 60.4 40 60.6 41L60 50.2C59.6 50.8 58.4 50.8 58.2 50.2Z" fill="url(#kit-fourrure-loin)" stroke="#958b7f" stroke-width=".3" />
+                                    <circle cx="58.8" cy="40.6" r="1.6" fill="url(#kit-patte-loin)" />
+                                    <path d="M57.3 40.4C58.7 39.8 60.4 40 60.6 41L60 50.2C59.6 50.8 58.4 50.8 58.2 50.2Z" fill="url(#kit-patte-loin)" />
                                     <g class="renard__pied">
-                                        <path d="M58.2 49.9C58.8 49.5 59.8 49.5 60.1 50.1L60.9 53.6 58.9 53.8Z" fill="url(#kit-fourrure-loin)" stroke="#958b7f" stroke-width=".3" />
+                                        <circle cx="59" cy="50" r="0.8" fill="url(#kit-patte-loin)" />
+                                        <path d="M58.2 49.9C58.8 49.5 59.8 49.5 60.1 50.1L60.9 53.6 58.9 53.8Z" fill="url(#kit-patte-loin)" />
                                         <path d="M58.5 53.2C59.9 52.5 62.5 52.7 63.7 53.7 64 54.5 63.4 55.1 62.5 55.1H59.1C58.3 55.1 58 54 58.5 53.2Z" fill="#8e2a22" />
                                         <path d="M60.8 54V55M62.3 53.9V55" stroke="#2a1c17" stroke-width=".3" stroke-linecap="round" opacity=".45" />
                                     </g>
@@ -221,16 +237,18 @@
                             <!-- pattes du côté proche, devant le corps -->
                             <g class="renard__patte renard__patte--ar">
                                 <!-- cuisse musclée -->
-                                <path d="M24 30C23 36 27 41 31 43.4L34.6 42C36 37 36 33 34 29Z" fill="url(#kit-fourrure)" />
+                                <path d="M24 30C23 36 27 41 31 43.4L34.6 42C36 37 36 33 34 29C33 28 25 28.4 24 30Z" fill="url(#kit-patte)" />
                                 <!-- pli de la cuisse et ombre sous la hanche -->
                                 <path d="M25.4 33C26.4 37 28.6 40 31.6 41.8" fill="none" stroke="#d2c9bb" stroke-width=".55" stroke-linecap="round" />
                                 <path d="M33.2 30.4C34.6 33.6 34.6 37.6 33.6 41.4" fill="none" stroke="#cfc5b6" stroke-width=".9" stroke-linecap="round" opacity=".7" />
                                 <g class="renard__bas">
                                     <!-- jambe effilée jusqu'au jarret, petite touffe à la pointe du jarret -->
-                                    <path d="M32 41C34 40.8 35.6 41.8 35.2 43.2L29.8 49.4C29 49.9 27.6 49.5 27.5 48.5Z" fill="url(#kit-fourrure)" stroke="#b8ad9d" stroke-width=".3" />
+                                    <circle cx="33.6" cy="41.8" r="1.75" fill="url(#kit-patte)" />
+                                    <path d="M32 41C34 40.8 35.6 41.8 35.2 43.2L29.8 49.4C29 49.9 27.6 49.5 27.5 48.5Z" fill="url(#kit-patte)" />
                                     <path d="M27.6 48.4 26.4 49.6 27.9 49.4Z" fill="#efe8dc" />
                                     <g class="renard__pied">
-                                        <path d="M27.6 48.3C28.6 47.7 29.8 48.1 30 48.9L31.1 53.6 29.1 53.9Z" fill="url(#kit-fourrure)" stroke="#b8ad9d" stroke-width=".3" />
+                                        <circle cx="28.6" cy="48.6" r="0.95" fill="url(#kit-patte)" />
+                                        <path d="M27.6 48.3C28.6 47.7 29.8 48.1 30 48.9L31.1 53.6 29.1 53.9Z" fill="url(#kit-patte)" />
                                         <!-- coussinet avec doigts -->
                                         <path d="M28.8 53.2C30.2 52.5 32.8 52.7 34 53.7 34.3 54.5 33.7 55.1 32.8 55.1H29.4C28.6 55.1 28.3 54 28.8 53.2Z" fill="#c43a2f" />
                                         <path d="M31 54V55M32.6 53.9V55" stroke="#2a1c17" stroke-width=".3" stroke-linecap="round" opacity=".45" />
@@ -238,14 +256,16 @@
                                 </g>
                             </g>
                             <g class="renard__patte renard__patte--av">
-                                <path d="M53 29C52 34 53 38 54 41H57.4C58.4 37 59 33 58.6 29Z" fill="url(#kit-fourrure)" />
+                                <path d="M53 29C52 34 53 38 54 41H57.4C58.4 37 59 33 58.6 29C58 26 53.6 26 53 29Z" fill="url(#kit-patte)" />
                                 <!-- touffe de poils au coude -->
                                 <path d="M53.6 39.2 51.8 41.8 53.6 41 53.2 42.6 55 41.2Z" fill="#efe8dc" />
                                 <g class="renard__bas">
                                     <!-- avant-bras effilé jusqu'au poignet -->
-                                    <path d="M54.3 40.4C55.7 39.8 57.4 40 57.6 41L57 50.2C56.6 50.8 55.4 50.8 55.2 50.2Z" fill="url(#kit-fourrure)" stroke="#b8ad9d" stroke-width=".3" />
+                                    <circle cx="55.8" cy="40.6" r="1.6" fill="url(#kit-patte)" />
+                                    <path d="M54.3 40.4C55.7 39.8 57.4 40 57.6 41L57 50.2C56.6 50.8 55.4 50.8 55.2 50.2Z" fill="url(#kit-patte)" />
                                     <g class="renard__pied">
-                                        <path d="M55.2 49.9C55.8 49.5 56.8 49.5 57.1 50.1L57.9 53.6 55.9 53.8Z" fill="url(#kit-fourrure)" stroke="#b8ad9d" stroke-width=".3" />
+                                        <circle cx="56" cy="50" r="0.8" fill="url(#kit-patte)" />
+                                        <path d="M55.2 49.9C55.8 49.5 56.8 49.5 57.1 50.1L57.9 53.6 55.9 53.8Z" fill="url(#kit-patte)" />
                                         <path d="M55.5 53.2C56.9 52.5 59.5 52.7 60.7 53.7 61 54.5 60.4 55.1 59.5 55.1H56.1C55.3 55.1 55 54 55.5 53.2Z" fill="#c43a2f" />
                                         <path d="M57.8 54V55M59.3 53.9V55" stroke="#2a1c17" stroke-width=".3" stroke-linecap="round" opacity=".45" />
                                     </g>
@@ -335,9 +355,24 @@
         </button>
     </header>
 
+    <!-- Barre de lecture : le kitsune court en bas de l'écran selon l'avancée dans la page (lecture.js) -->
+    <div class="lecture" aria-hidden="true">
+        <div class="lecture__barre"></div>
+        <div class="kitsune kitsune--lofi lecture__kitsune" data-kitsune="court"></div>
+    </div>
+
     <main>
         <!-- ===== INTRO : le nom tombe lettre par lettre, la fenêtre lo-fi s'anime ===== -->
         <section class="hero ac-conteneur" id="accueil">
+            <!-- ciel étoilé derrière l'intro, thème nuit seulement (étoiles placées par Sass dans _accueil.scss) -->
+            <div class="hero__ciel" aria-hidden="true">
+                <span class="hero__etoiles hero__etoiles--1"></span>
+                <span class="hero__etoiles hero__etoiles--2"></span>
+                <span class="hero__etoiles hero__etoiles--3"></span>
+                <span class="hero__filante"></span>
+                <span class="hero__filante hero__filante--2"></span>
+            </div>
+
             <div class="hero__texte">
                 <p class="hero__bonjour ac-intro" style="--d:.1s">Salut, moi c'est</p>
                 <h1 class="hero__titre" data-lettres>Raphaël Banquetti</h1>
@@ -511,6 +546,14 @@
                     <path d="M291 370h30l-4 28h-22z" fill="#c9503c" />
                 </svg>
             </figure>
+
+            <!-- petites pattes qui invitent à descendre vers « À propos » -->
+            <a class="hero__defiler" href="#apropos" aria-label="Descendre vers À propos">
+                <span class="hero__defiler-mot" aria-hidden="true">par ici</span>
+                <svg class="hero__patte" style="--i:0" aria-hidden="true"><use href="#patte" /></svg>
+                <svg class="hero__patte" style="--i:1" aria-hidden="true"><use href="#patte" /></svg>
+                <svg class="hero__patte" style="--i:2" aria-hidden="true"><use href="#patte" /></svg>
+            </a>
         </section>
 
         <!-- ===== À PROPOS ===== -->
@@ -537,6 +580,33 @@
                         <li style="--i:4;--fil:18px;--c:#a14a22"><span>NPM</span></li>
                         <li style="--i:5;--fil:28px;--c:#7a3324"><span>GitHub</span></li>
                     </ul>
+                </div>
+
+                <!-- Mon parcours : des étiquettes de papier pincées sur un fil à linge -->
+                <div class="parcours" data-apparait style="--i:4">
+                    <p class="parcours__titre">Mon parcours</p>
+                    <ol class="parcours__fil">
+                        <li class="parcours__etape" style="--r:-2.5deg;--i:0">
+                            <span class="parcours__quand">1ère année</span>
+                            <strong>Les bases du web</strong>
+                            <small>HTML, CSS et mes trois premiers sites</small>
+                        </li>
+                        <li class="parcours__etape" style="--r:1.8deg;--i:1">
+                            <span class="parcours__quand">2ème année</span>
+                            <strong>Sass &amp; méthodes</strong>
+                            <small>SCSS, BEM, SMACSS, NPM</small>
+                        </li>
+                        <li class="parcours__etape" style="--r:-1.2deg;--i:2">
+                            <span class="parcours__quand">à côté</span>
+                            <strong>Projets perso</strong>
+                            <small>une mangathèque, un mini-jeu en 3D, Blender</small>
+                        </li>
+                        <li class="parcours__etape parcours__etape--suite" style="--r:2.4deg;--i:3">
+                            <span class="parcours__quand">la suite</span>
+                            <strong>IA &amp; Data</strong>
+                            <small>à suivre…</small>
+                        </li>
+                    </ol>
                 </div>
             </div>
 
@@ -597,24 +667,69 @@
                         <div class="kitsune kitsune--lofi album__kitsune" data-kitsune="couche"></div>
                         <div class="album__vinyle" aria-hidden="true"><i></i></div>
                         <figure class="album__pochette">
+                            <!-- pochette « nuit » (déc. 2026) : le kitsune assis sur la colline regarde la lune.
+                                 Ancienne pochette (le chat au coucher du soleil) : _sauvegarde-avant-accueil-v2/ -->
                             <svg viewBox="0 0 300 300" role="img"
-                                aria-label="Pochette de l'album : le chat assis devant un coucher de soleil d'automne">
+                                aria-label="Pochette de l'album : un kitsune assis sur une colline regarde une grande lune, sous un ciel étoilé">
                                 <defs>
-                                    <linearGradient id="pochette-ciel" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0" stop-color="#e9876a" />
-                                        <stop offset=".6" stop-color="#f3b26e" />
-                                        <stop offset="1" stop-color="#f8d79a" />
+                                    <linearGradient id="pochette-nuit" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#0d1428" />
+                                        <stop offset=".55" stop-color="#1f2b47" />
+                                        <stop offset="1" stop-color="#3b3a6e" />
                                     </linearGradient>
+                                    <radialGradient id="pochette-halo">
+                                        <stop offset=".45" stop-color="#fbe3a6" stop-opacity=".35" />
+                                        <stop offset="1" stop-color="#fbe3a6" stop-opacity="0" />
+                                    </radialGradient>
                                 </defs>
-                                <rect width="300" height="300" fill="url(#pochette-ciel)" />
-                                <circle cx="205" cy="150" r="46" fill="#fbe3a6" />
-                                <path d="M0 210Q80 175 160 195T300 185V300H0z" fill="#c8774c" />
-                                <path d="M0 240Q100 215 190 235T300 228V300H0z" fill="#a8523a" />
-                                <use href="#cat" x="60" y="150" width="110" height="99" style="color:#3b2318" />
-                                <use href="#leaf" x="220" y="60" width="22" height="22" style="color:#b5402a" />
-                                <use href="#leaf" x="40" y="40" width="16" height="16" style="color:#d9742b" />
-                                <use href="#leaf" x="250" y="250" width="26" height="26" style="color:#e6a23c" />
-                                <text x="18" y="282" fill="#fff3df" font-family="Caveat, cursive" font-size="30"
+                                <rect width="300" height="300" fill="url(#pochette-nuit)" />
+                                <!-- étoiles -->
+                                <g fill="#f1e7d6">
+                                    <circle cx="30" cy="34" r="1.2" /><circle cx="68" cy="70" r=".9" />
+                                    <circle cx="104" cy="24" r="1.4" /><circle cx="250" cy="30" r="1.1" />
+                                    <circle cx="276" cy="88" r=".9" /><circle cx="44" cy="120" r="1" />
+                                    <circle cx="132" cy="96" r=".8" /><circle cx="286" cy="150" r="1.2" />
+                                    <circle cx="16" cy="182" r=".8" /><circle cx="90" cy="150" r="1.1" />
+                                </g>
+                                <!-- la lune -->
+                                <circle cx="182" cy="132" r="96" fill="url(#pochette-halo)" />
+                                <circle cx="182" cy="132" r="54" fill="#f4e4cc" />
+                                <circle cx="166" cy="118" r="9" fill="#e6d2b3" />
+                                <circle cx="198" cy="150" r="6" fill="#e6d2b3" />
+                                <circle cx="204" cy="112" r="4" fill="#e6d2b3" />
+                                <!-- collines -->
+                                <path d="M0 214Q90 176 176 192T300 180V300H0z" fill="#1a2340" />
+                                <path d="M0 246Q110 222 200 240T300 236V300H0z" fill="#0f162b" />
+                                <!-- le kitsune, en ombre chinoise sur la colline, face à la lune -->
+                                <g class="pochette__kitsune" transform="translate(132 196)">
+                                    <!-- trois queues en panache, pointes rouges -->
+                                    <g fill="none" stroke-linecap="round">
+                                        <path d="M6-10C-18-14-26-36-14-56" stroke="#0b1222" stroke-width="9" />
+                                        <path d="M6-8C-22-4-36-20-34-42" stroke="#0b1222" stroke-width="8" />
+                                        <path d="M8-6C-14 6-34 0-40-16" stroke="#0b1222" stroke-width="7" />
+                                        <path d="M-15-52-14-56" stroke="#c43a2f" stroke-width="9" />
+                                        <path d="M-34-38-34-42" stroke="#c43a2f" stroke-width="8" />
+                                        <path d="M-39-13-40-16" stroke="#c43a2f" stroke-width="7" />
+                                    </g>
+                                    <g fill="#0b1222">
+                                        <!-- arrière-train assis -->
+                                        <ellipse cx="14" cy="-13" rx="17" ry="14" />
+                                        <!-- poitrail -->
+                                        <path d="M10-4C8-24 18-44 30-52L40-46C38-30 36-14 36 0H10z" />
+                                        <!-- pattes avant -->
+                                        <path d="M28-2V-26h5V-2zM34-2V-24h5V-2z" />
+                                        <!-- tête : museau pointé vers la lune -->
+                                        <path d="M26-50C26-60 34-66 42-64L56-62C58-60 56-58 52-57L44-54C40-48 32-46 26-50z" />
+                                        <!-- oreilles -->
+                                        <path d="M30-60 31-76 38-63zM36-63 41-77 44-62z" />
+                                    </g>
+                                    <!-- deux flammes bleues (kitsunebi) -->
+                                    <circle class="pochette__feu" cx="-2" cy="-72" r="3" fill="#8fc4ff" />
+                                    <circle class="pochette__feu pochette__feu--2" cx="62" cy="-80" r="2.4" fill="#8fc4ff" />
+                                </g>
+                                <use href="#leaf" x="236" y="248" width="24" height="24" style="color:#e6a23c" />
+                                <use href="#leaf" x="40" y="58" width="14" height="14" style="color:#d9742b" />
+                                <text x="18" y="282" fill="#f4e4cc" font-family="Caveat, cursive" font-size="30"
                                     font-weight="600">lo-fi portfolio</text>
                             </svg>
                         </figure>
@@ -694,6 +809,52 @@
         </div>
     </div>
 
+        <!-- ===== PROJETS À LA UNE : trois photos polaroïd scotchées (liens vers les sites en ligne) ===== -->
+        <section class="une ac-conteneur" id="a-la-une" aria-labelledby="une-titre">
+            <p class="ac-sur" data-apparait>quelques morceaux choisis</p>
+            <h2 class="ac-titre" id="une-titre" data-apparait style="--i:1">Projets à la une</h2>
+            <ul class="une__liste">
+                <li class="une__carte" data-apparait style="--i:2;--r:-2.5deg">
+                    <a class="polaroid" href="https://gitflow-sigma.vercel.app/" target="_blank" rel="noopener">
+                        <span class="polaroid__scotch" aria-hidden="true"></span>
+                        <img src="./assets/images/pleine-page/Resonance.webp" alt="Aperçu du site Resonance" width="960" height="1575" loading="lazy">
+                        <span class="polaroid__legende">
+                            <strong>Resonance</strong>
+                            <small>Des pages construites avec les méthodes SMACSS et BEM.</small>
+                            <span class="polaroid__tags">SCSS · SMACSS · BEM</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="une__carte" data-apparait style="--i:3;--r:1.8deg">
+                    <a class="polaroid" href="https://mediatheque-tau.vercel.app/" target="_blank" rel="noopener">
+                        <span class="polaroid__scotch" aria-hidden="true"></span>
+                        <img src="./assets/images/pleine-page/Mediatheque.webp" alt="Aperçu du site Médiathèque" width="960" height="1538" loading="lazy">
+                        <span class="polaroid__legende">
+                            <strong>Médiathèque</strong>
+                            <small>Une page en Sass qui suit la méthode BEM.</small>
+                            <span class="polaroid__tags">SCSS · NPM · BEM</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="une__carte" data-apparait style="--i:4;--r:-1.2deg">
+                    <a class="polaroid" href="https://collectif-rainbow-photo.vercel.app/" target="_blank" rel="noopener">
+                        <span class="polaroid__scotch" aria-hidden="true"></span>
+                        <img src="./assets/images/pleine-page/Rainbow.webp" alt="Aperçu du site Collectif Rainbow Photo" width="960" height="2633" loading="lazy">
+                        <span class="polaroid__legende">
+                            <strong>Collectif Rainbow Photo</strong>
+                            <small>Un site vitrine pour un collectif de photographes.</small>
+                            <span class="polaroid__tags">HTML · CSS</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+            <p class="une__suite" data-apparait style="--i:5">
+                <a class="btn-ac btn-ac--doux" href="./pages/pageWebDev.html"><svg class="btn-ac__feuille" aria-hidden="true">
+                        <use href="#leaf" />
+                    </svg>Voir toutes les archives</a>
+            </p>
+        </section>
+
     </main>
 
     <!-- ===== PIED DE PAGE / CONTACT : le soleil se couche, les lucioles sortent ===== -->
@@ -710,8 +871,12 @@
             <p class="pied__main">Merci pour votre visite !</p>
             <h2>Me contacter</h2>
             <p>Une question, un projet, une idée&nbsp;? Venez me dire bonjour.</p>
-            <!-- À compléter : email, LinkedIn, CV… (même modèle que le lien GitHub) -->
+            <!-- À compléter : LinkedIn, CV… (même modèle que le lien GitHub) -->
             <div class="pied__liens">
+                <a class="btn-ac" href="mailto:rabanquetti@gmail.com" title="M'écrire un email"><svg
+                        class="btn-ac__feuille" aria-hidden="true">
+                        <use href="#leaf" />
+                    </svg>rabanquetti@gmail.com</a>
                 <a class="btn-ac" href="https://github.com/h-raph" target="_blank" rel="noopener"><svg
                         class="btn-ac__feuille" aria-hidden="true">
                         <use href="#leaf" />
